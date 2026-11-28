@@ -652,7 +652,9 @@ body.journal .page .psec .coverlink.extra .cover{max-height:min(48vh,400px)}
 .desk .hobj{z-index:9}
 .desk a.hobj:hover{z-index:10}
 .vin{--w:min(6.5%,100px)!important;--x:83%!important}
-.fold{--w:min(11%,165px)!important;--x:68%!important;--y:38%!important}
+.fold{--w:min(15.5%,230px)!important;--x:66%!important;--y:34%!important}
+.fold .fimg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px #0000001f);transition:transform .3s}
+.fold:hover .fimg{transform:rotate(-2deg) translateY(-3px)}
 .fold span{font-size:14px!important}
 @media (max-width:860px){.vin{width:62%}.fold{width:78%}}
 .vcap{white-space:nowrap;left:50%!important;right:auto!important;transform:translateX(-50%)}
@@ -662,7 +664,7 @@ body.journal .page .psec .coverlink.extra .cover{max-height:min(48vh,400px)}
   .hobj.pol{width:86%!important;justify-self:center}
   .pcap{font-size:14px!important;padding:8px 0 10px}
   .vin{width:58%!important;margin-bottom:30px}
-  .fold{width:56%!important}
+  .fold{width:96%!important}
   .snote{padding:18px 14px 14px;font-size:15px!important}
   .drop{width:min(100%,280px)!important}
   .drop img{display:none}
@@ -1042,7 +1044,7 @@ function renderHome() {
     vin,
     polaroid(by('card-bloom'), 'The dentist era', 'o2'),
     h('a', { class: 'hobj fold o4', href: '#work', onclick: goTo('#work'), 'aria-label': 'See my work' },
-      svg('<path d="M4 14a6 6 0 0 1 6-6h22l7 7h41a6 6 0 0 1 6 6v45a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#5aa9f0"/><path d="M4 26a6 6 0 0 1 6-6h70a6 6 0 0 1 6 6v40a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#7cc0ff"/><path d="M4 26a6 6 0 0 1 6-6h70a6 6 0 0 1 6 6v3H4z" fill="#a6d4ff"/>', '0 0 90 76'),
+      h('img', { class: 'fimg', src: 'folder-movers.webp', alt: 'Two movers carrying a giant blue folder' }),
       h('span', null, 'All my work')),
     polaroid(by('card-sun-will-rise'), 'Johns Hopkins, Class of ’26', 'o3'),
     startups ? h('a', { class: 'hobj hphone o5', href: linkFor(startups), 'aria-label': 'Currently: first hire at Ariadne Health AI' }, h('img', { src: 'phone.webp', alt: '' }), h('span', { class: 'hplab' }, h('b', null, 'Currently'), h('span', { class: 'hpco' }, 'Ariadne Health AI'), h('span', { class: 'hpro' }, 'First hire, leading growth and operations'))) : null,
