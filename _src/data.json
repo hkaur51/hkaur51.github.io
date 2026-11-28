@@ -107,7 +107,7 @@
      "left": 66.28813384718595,
      "rotate": 0,
      "top": 5.391377436297838,
-     "width": 16.98124983650611
+     "width": 15.501302670319749
     },
     "width": 23.166
    },
@@ -115,7 +115,7 @@
     "frame": false,
     "height": 9.402,
     "id": "card-listen-heart",
-    "imageId": "c91f43f29aec3d1b7204043faf56a2a3",
+    "imageId": "4567d37e8e3445286dc8c19f3a149893",
     "left": 7.473,
     "linkType": "page",
     "rotate": 1.5,
@@ -135,7 +135,7 @@
     "frame": false,
     "height": 12.663,
     "id": "card-enjoy-now",
-    "imageId": "7b4b444369f0490eca19f5c82bd06466",
+    "imageId": "983a90af07524469be08910126de36e6",
     "left": 67.255,
     "linkType": "page",
     "rotate": -2,
@@ -200,7 +200,7 @@
     "frame": false,
     "height": 10.054,
     "id": "card-habit-return",
-    "imageId": "3482ffb46a61eeaf6027307336e91b31",
+    "imageId": "ab5cf4f6e2aed9e09b5ae67ea0ea215f",
     "left": 4.076,
     "linkType": "page",
     "pageId": "card-sun-will-rise",
@@ -210,9 +210,9 @@
     "url": "",
     "wide": {
      "height": 18.195737457846697,
-     "left": 83.99042098704999,
+     "left": 85.04859822047939,
      "rotate": 1,
-     "top": 7.3020497631503485,
+     "top": 8.034518543169561,
      "width": 14.36825940100574
     },
     "width": 19.022
