@@ -524,7 +524,19 @@
    }
   ],
   "subtitle": "First hire at a pre-seed health AI startup, and founder of my own",
-  "title": "Working at startups"
+  "title": "Working at startups",
+  "pitchesTitle": "Award-winning pitches & presentations",
+  "pitches": [
+   {
+    "title": "This is Rahul",
+    "subtitle": "DYSA pitch deck \u00b7 Safe, affordable dental care for diaspora families",
+    "note": "Got me an interview with The Foundery by Nikhil Kamath",
+    "linkText": "Foundery",
+    "linkUrl": "https://thefoundery.in/",
+    "fileId": "e37d5c46945daaf59d5399aa19b8f079",
+    "thumbId": "b8ef5b5e8a8ee5e3110fa2fd395a2d4f"
+   }
+  ]
  },
  "projects/card-tree-quote": {
   "body": "",
