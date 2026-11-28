@@ -373,6 +373,29 @@ body[data-combo=music] .back{color:#111}
   .vplayer iframe{height:80px!important}
   .social a{padding:.45em 0}
 }
+
+/* ---- GTM positioning ---- */
+.social .pos{flex:1 0 100%;margin:0 0 .2em;font:600 1em/1.2 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:none;letter-spacing:-.01em;color:#1f2f4f}
+.social a.hcta{display:none}
+@media (min-width:700px) and (min-aspect-ratio:1/1){.social{top:auto!important;bottom:1%;align-items:center}.social a{padding:.2em 0}.social .pos{font-size:.92em;margin:.1em 0 .1em}.social a.hcta{display:inline-flex;order:9;margin-left:.2em;padding:.15em .8em!important;border-radius:999px;background:#CD5C5C;color:#fff!important;text-transform:none;font-weight:700}.social a.hcta:hover{background:#b94a4a;text-decoration:none}}
+.gtm{width:min(100% - 32px,1080px);margin:clamp(20px,4vw,48px) auto 0;padding:clamp(28px,5vw,56px);background:#0055A4;color:#FFFACD;border-radius:18px;box-shadow:0 14px 40px #0055a433}
+.gtm .gk{margin:0 0 12px;font:600 12.5px/1.2 "Inter Tight",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffd9a8}
+.gtm h2{margin:0;font:700 clamp(26px,4.2vw,44px)/1.1 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.025em;max-width:22ch;text-wrap:balance;color:#fff}
+.gtm .gl{margin:14px 0 0;max-width:60ch;font:400 clamp(15px,1.6vw,18px)/1.55 "Inter Tight",sans-serif;color:#e9eefb}
+.gproof{list-style:none;margin:clamp(22px,3vw,32px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gproof li{display:grid;gap:4px;padding:16px 18px;background:#ffffff14;border:1px solid #ffffff24;border-radius:12px}
+.gproof b{font:700 18px/1.2 "Inter Tight",sans-serif;color:#fff;letter-spacing:-.01em}
+.gproof span{font:400 14px/1.45 "Inter Tight",sans-serif;color:#d6e0f5}
+.ghelp{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.ghelp span{padding:6px 12px;border-radius:999px;background:#FFFACD;color:#0055A4;font:600 13px/1.2 "Inter Tight",sans-serif}
+.gcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,3vw,30px)}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;background:#CD5C5C;color:#fff;text-decoration:none;font:700 15.5px/1.2 "Inter Tight",sans-serif;transition:transform .15s,background .15s}
+.gbtn:hover{background:#b94a4a;transform:translateY(-1px)}
+.gbtn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffaa}
+.gbtn.ghost:hover{background:#ffffff1a}
+.pcta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin-top:clamp(36px,5vw,56px);padding:20px 22px;background:#0055A4;color:#e9eefb;border-radius:14px;font:400 15.5px/1.5 "Inter Tight",sans-serif}
+.pcta p{margin:0;max-width:52ch}.pcta b{color:#fff}
+@media (max-width:700px){.gtm .gcta .gbtn{flex:1 1 100%}.gtm{border-radius:14px}.ghelp span{font-size:12.5px;padding:5px 10px}.gtm .gk{letter-spacing:.08em}}
 </style>
 </head>
 <body>
@@ -398,6 +421,20 @@ body[data-combo=music] .back{color:#111}
       <div class="overlay" id="overlay"></div>
       <nav class="social" id="social" aria-label="Contact"></nav>
     </div>
+
+    <section class="gtm" id="gtm" aria-labelledby="gtmH">
+      <p class="gk">Go-to-market · healthcare and health tech</p>
+      <h2 id="gtmH">I help health tech startups get to market, and get to clinicians.</h2>
+      <p class="gl">Dentist turned Johns Hopkins public health researcher, now a startup operator. I speak clinician, patient and buyer, and turn that into positioning, content and pipeline.</p>
+      <ul class="gproof">
+        <li><b>First hire, leading growth</b><span>Ariadne Health AI (pre-seed): positioning, founder brand, investor pipeline of 45+</span></li>
+        <li><b>6x followers, 3x clients</b><span>Odigio Careers: built Instagram from zero to product-market fit in under six months</span></li>
+        <li><b>YC-backed GTM</b><span>Zealth-AI (YC W21): LinkedIn and Facebook GTM for cancer remote monitoring</span></li>
+        <li><b>219K+ impressions</b><span>My own LinkedIn in the past year, about 90% from outside my network</span></li>
+      </ul>
+      <p class="ghelp"><span>Positioning and messaging</span><span>Founder-led content</span><span>Clinician and customer discovery</span><span>Pitch decks and fundraising story</span><span>GTM operations</span></p>
+      <div class="gcta"><a class="gbtn" href="mailto:harsimrat5151@gmail.com?subject=GTM%20for%20my%20health%20tech%20startup">Talk GTM with me →</a><a class="gbtn ghost" href="https://www.linkedin.com/in/drharsimratkaur/" target="_blank" rel="noopener">Message me on LinkedIn ↗</a></div>
+    </section>
     <nav class="index" id="index" aria-label="Work on the board">
       <h2>On the board</h2>
       <p class="ilede">Tap any pin above, or pick from here.</p>
@@ -409,6 +446,7 @@ body[data-combo=music] .back{color:#111}
 <section class="view page" id="vProject" hidden>
   <a class="back" href="#board">← back to the board</a>
   <div class="tape" aria-hidden="true"></div><article class="sheet" id="projectSheet"></article>
+  <aside class="pcta" aria-label="Work with me"><p><b>Building in health tech?</b> I help startups go to market with clinicians, patients and buyers.</p><a class="gbtn" href="mailto:harsimrat5151@gmail.com?subject=GTM%20for%20my%20health%20tech%20startup">Talk GTM with me →</a></aside>
   <nav class="endnav" aria-label="Page end"><a class="back" href="#board">← back to the board</a><a class="back" href="#" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'})">↑ back to top</a></nav>
 </section>
 
@@ -1089,6 +1127,8 @@ function renderSocial() {
   const ig = igUrl(about.instagram);
   const em = txt(about.email).trim();
   const ext = href => ({ href, target: '_blank', rel: 'noopener' });
+  items.push(h('p', { class: 'pos' }, 'GTM for healthcare and health tech startups'));
+  items.push(h('a', { href: '#gtm', class: 'hcta', onclick: e => { e.preventDefault(); $('#gtm').scrollIntoView({ behavior: 'smooth' }); } }, 'Work with me →'));
   if (li) items.push(h('a', ext(li), 'LinkedIn ↗'));
   else if (canEdit) items.push(h('a', { href: '#about', class: 'todo', onclick: () => { pageEditing = true; } }, 'LinkedIn ↗'));
   if (ig) items.push(h('a', ext(ig), 'Instagram ↗'));
