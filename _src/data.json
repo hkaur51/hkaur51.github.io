@@ -662,15 +662,15 @@
    {
     "heading": "Research",
     "subtitle": "Four research roles across the school",
-    "imageId": "",
-    "body": "- International Vaccine Access Center (2025): pertussis severity in infants, and a database for the meta-analysis behind the WHO's immunization schedule recommendations. See the Pertussis in early infancy pin.\n- Institute for Global Tobacco Control (Dec 2024 to Jun 2025): designed a scalable coding framework for a systematic review of tobacco-related media in 147 countries, to give global health policy an evidence base.\n- Center for Global Digital Health Innovation (May to Jul 2025): produced two issues of the Research Roundup newsletter and ran the center's social media. See the Top content pin.\n- GHRSTA Scholar, Gupta-Klinsky India Institute (Dec 2025 to May 2026): awarded $3,500 through the Girish and Himangi Rishi Award to define research questions for designing the India RISE Fellowship, which helps women in STEM move into leadership roles in academia.",
+    "imageId": "d3886e7628e0093c7e9c454e3da52cba",
+    "body": "- International Vaccine Access Center (2025): pertussis severity in infants, and a database for the meta-analysis behind the WHO's immunization schedule recommendations. See the Pertussis in infants card.\n- Institute for Global Tobacco Control (Dec 2024 to Jun 2025): designed a scalable coding framework for a systematic review of tobacco-related media in 147 countries, to give global health policy an evidence base.\n- Center for Global Digital Health Innovation (May to Jul 2025): produced two issues of the Research Roundup newsletter and ran the center's social media. See the Top content card.\n- GHRSTA Scholar, Gupta-Klinsky India Institute (Dec 2025 to May 2026): awarded $3,500 through the Girish and Himangi Rishi Award to define research questions for designing the India RISE Fellowship, which helps women in STEM move into leadership roles in academia.",
     "links": []
    },
    {
     "heading": "Thesis",
     "subtitle": "The first unified benchmark dataset for dental AI",
     "imageId": "",
-    "body": "There was no clean dataset to start from, so I built one: around 18,000 images of the mouth across nine disease classes, pulled together from scattered public sources so AI models for dental diagnostics can finally be trained and compared on the same ground. See the First dental image benchmark dataset pin.",
+    "body": "There was no clean dataset to start from, so I built one: around 18,000 images of the mouth across nine disease classes, pulled together from scattered public sources so AI models for dental diagnostics can finally be trained and compared on the same ground. See the Dental AI benchmark card.",
     "links": [
      {
       "label": "View the dataset on GitHub",
@@ -682,7 +682,7 @@
     "heading": "Beyond the classroom",
     "subtitle": "Teaching, leading and building",
     "imageId": "",
-    "body": "- Teaching: graduate teaching assistant for Vaccine Policy Issues\n- Leading: Vice President of the Digital Health Society\n- Building: Spark Accelerator (1st place), summer incubator, Fuel Accelerator and NSF I-Corps with DYSA.AI\n\nMore on each in the Leadership and events and Working at startups pins.",
+    "body": "- Teaching: graduate teaching assistant for Vaccine Policy Issues\n- Leading: Vice President of the Digital Health Society\n- Building: Spark Accelerator ($2,000 MedTech prize), summer incubator, Fuel Accelerator and NSF I-Corps with DYSA.AI\n\nMore on each in the Leadership and events and Working at startups cards.",
     "links": []
    }
   ]
