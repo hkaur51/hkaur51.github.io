@@ -1082,6 +1082,7 @@ function renderHome() {
       h('p', { class: 'hlinks' }, h('a', { href: 'mailto:' + em }, em), h('a', ext(li), 'LinkedIn ↗'), h('a', ext(ig), 'Instagram ↗')),
       h('p', { class: 'hsmall' }, '© ' + new Date().getFullYear() + ' Dr. Harsimrat Kaur, MSPH, BDS')));
   home.replaceChildren(top, hero, work, gtmWrap, aboutS, foot);
+  setupHomePitch(); armHomePitch();
   const th = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); th.setAttribute('class', 'threads'); th.setAttribute('aria-hidden', 'true'); hero.prepend(th);
   hero.querySelectorAll('img').forEach(im => im.complete || im.addEventListener('load', drawThreads, { once: true }));
   requestAnimationFrame(drawThreads); setTimeout(drawThreads, 600);
@@ -1609,6 +1610,37 @@ function renderProject(id) {
   projects[id] = p;
 }
 
+
+/* the pitches popup also appears on the homepage once the visitor reaches the work section */
+let homePitch = null, homePitchObs = null, homePitchWatch = false;
+function setupHomePitch() {
+  if (!db || homePitchWatch) return;
+  homePitchWatch = true;
+  try { db.doc('projects/card-sunrise').onSnapshot(s2 => { homePitch = s2.exists ? s2.data() : null; armHomePitch(); }); } catch (e) {}
+}
+function armHomePitch() {
+  const work = document.getElementById('work');
+  if (!work || !homePitch) return;
+  if (homePitchObs) homePitchObs.disconnect();
+  homePitchObs = new IntersectionObserver(es => {
+    const onHome = !location.hash || location.hash === '#board' || location.hash === '#work' || location.hash === '#gtm';
+    if (!onHome) return;
+    const past = work.getBoundingClientRect().top < window.innerHeight * 0.6;
+    const pop = document.getElementById('pitchPop');
+    if (past && !pop) pitchPopup(homePitch);
+    if (!past && pop) pop.remove();
+  }, { threshold: [0, 0.01, 0.2] });
+  homePitchObs.observe(work);
+  window.addEventListener('scroll', homePitchScroll, { passive: true });
+}
+function homePitchScroll() {
+  const work = document.getElementById('work'); if (!work || !homePitch) return;
+  if (location.hash.startsWith('#project-')) return;
+  const past = work.getBoundingClientRect().top < window.innerHeight * 0.6;
+  const pop = document.getElementById('pitchPop');
+  if (past && !pop) pitchPopup(homePitch);
+  if (!past && pop) pop.remove();
+}
 /* ---- floating "award-winning pitches" popup on a project page ---- */
 function pitchPopup(p) {
   const old = document.getElementById('pitchPop'); if (old) old.remove();
