@@ -299,7 +299,7 @@
     "subtitle": "Volunteering Services Organization Representative \u00b7 MCODS Mangalore \u00b7 2022"
    },
    {
-    "body": "- ISPPD 2026: first-author poster on gaps in WHO pertussis mortality data\n- ADAI national dental conference: 1st place out of 150+ presentations\n- UiTM Malaysia Dental Conference, Kuala Lumpur: presented \"Bite Into a Sustainable Future: The PHA Bioplastic Solution\", April 2023\n- 8+ national dental research conferences in India",
+    "body": "- ISPPD 2026: first-author poster on gaps in WHO pertussis mortality data\n- ADAI national dental conference: 1st place out of 150+ presentations\n- UiTM Malaysia Dental Conference, Kuala Lumpur: presented \"Bite Into a Sustainable Future: The PHA Bioplastic Solution\", April 2023\n- Other conferences: 8+ national dental research conferences in India",
     "heading": "Speaking and presenting",
     "imageId": "faef43741ee747eab11e30f73ae8dd62",
     "links": [],
@@ -310,7 +310,7 @@
   "title": "Leadership and events"
  },
  "projects/card-enjoy-now": {
-  "body": "Information Desk gathers healthcare news where tech meets business, so my first round of research happens in one place.\n\n## What it tracks\n- Funding and M&A\n- Papers: NEJM, JAMA, Nature Medicine and Lancet Digital Health\n- Policy: FDA and CMS moves\n- Investor takes and industry news\n- Freshness: every story shows how old it is\n\n## Why I built it\nI pull together credible sources so I can tell my 3.5K+ LinkedIn followers what's trending and relevant in healthcare. My focus is one thing: how healthcare and technology must come together with patients and clinicians at the centre.\n\n## How it works\n- It runs entirely on GitHub, for free.\n- Once an hour, a GitHub Action pulls about 30 sources, scores and de-duplicates the stories, and saves them.\n- GitHub Pages serves the dashboard, which checks for new stories every 10 minutes.",
+  "body": "Information Desk gathers healthcare news where tech meets business, so my first round of research happens in one place.\n\n## What it tracks\n- Deals: funding and M&A\n- Papers: NEJM, JAMA, Nature Medicine and Lancet Digital Health\n- Policy: FDA and CMS moves\n- Industry: investor takes and industry news\n- Freshness: every story shows how old it is\n\n## Why I built it\nI pull together credible sources so I can tell my 3.5K+ LinkedIn followers what's trending and relevant in healthcare. My focus is one thing: how healthcare and technology must come together with patients and clinicians at the centre.\n\n## How it works\n- It runs entirely on GitHub, for free.\n- Once an hour, a GitHub Action pulls about 30 sources, scores and de-duplicates the stories, and saves them.\n- GitHub Pages serves the dashboard, which checks for new stories every 10 minutes.",
   "coverId": "98ca3e187e61496040cc21b918f0c862",
   "gallery": [],
   "links": [
@@ -418,7 +418,7 @@
   "links": [],
   "sections": [
    {
-    "body": "As a research assistant at the Center for Global Digital Health Innovation (May to July 2025), I produced two issues of its Research Roundup newsletter and ran its social media.\n\n## This issue\nDigital Health Transformation through Private Sector Engagement looks at how governments can partner with private tech companies to strengthen primary health care, drawing on the Digital Health Exemplars study of ten countries. It covers:\n- How these partnerships are set up\n- What makes companies take part\n- How they are paid for\n- Risks to manage: data privacy, vendor lock-in and regulatory oversight",
+    "body": "As a research assistant at the Center for Global Digital Health Innovation (May to July 2025), I produced two issues of its Research Roundup newsletter and ran its social media.\n\n## This issue\nDigital Health Transformation through Private Sector Engagement looks at how governments can partner with private tech companies to strengthen primary health care, drawing on the Digital Health Exemplars study of ten countries. It covers:\n- How these partnerships are set up\n- What makes companies take part\n- How they are paid for\n- Risks to manage, like data privacy, vendor lock-in and regulatory oversight",
     "heading": "Newsletter for Johns Hopkins CGDHI",
     "imageId": "",
     "links": [
@@ -430,7 +430,7 @@
     "subtitle": "Digital Health Research Roundup, Issue 22 \u00b7 May 2025"
    },
    {
-    "body": "## Zealth-AI (YC W21) \u00b7 Sep to Nov 2021\nGTM for a Y Combinator health tech SaaS platform building remote monitoring for cancer patients, focused on LinkedIn and Facebook.\n\n## Odigio Careers, India \u00b7 Marketing/Operations associate, 1st hire\n- Built the Instagram page from scratch: aesthetic, colors, ideation and execution\n- Produced founder-led videos and podcasts\n- Grew followers 6x and clientele 3x through Instagram content alone, in under six months\n- Helped build product-market fit",
+    "body": "## Zealth-AI (YC W21) \u00b7 Sep to Nov 2021\nGTM for a Y Combinator health tech SaaS platform building remote monitoring for cancer patients, focused on LinkedIn and Facebook.\n\n## Odigio Careers, India \u00b7 Marketing/Operations associate, 1st hire\n- Built the Instagram page from scratch, from aesthetic and colors to ideation and execution\n- Produced founder-led videos and podcasts\n- Grew followers 6x and clientele 3x through Instagram content alone, in under six months\n- Helped build product-market fit",
     "heading": "Marketing associate: Zealth-AI and Odigio Careers",
     "imageId": "c701cf02c646562064f3136708e3a8fc",
     "links": [],
