@@ -1025,8 +1025,8 @@ function drawThreads() {
   objs.forEach((o, i) => {
     const r = o.getBoundingClientRect();
     const tx0 = r.left - D.left + r.width / 2, ty = r.top - D.top + Math.min(r.height * 0.14, 22);
-    for (let k = 0; k < 2; k++) {
-      const n = i * 2 + k, N = objs.length * 2;
+    for (let k = 0; k < 1; k++) {
+      const n = i, N = objs.length;
       const a = Math.PI * (1.12 + 0.76 * ((n + 0.5) / N));      /* spread across the top of the head */
       const sx = hx + rx * Math.cos(a) * (k ? 0.75 : 1), sy = hy + ry * Math.sin(a) * (k ? 0.85 : 1);
       const tx = tx0 + (k ? 10 : -10);
