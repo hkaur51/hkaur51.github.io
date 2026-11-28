@@ -1625,10 +1625,7 @@ function armHomePitch() {
   homePitchObs = new IntersectionObserver(es => {
     const onHome = !location.hash || location.hash === '#board' || location.hash === '#work' || location.hash === '#gtm';
     if (!onHome) return;
-    const past = work.getBoundingClientRect().top < window.innerHeight * 0.6;
-    const pop = document.getElementById('pitchPop');
-    if (past && !pop) pitchPopup(homePitch);
-    if (!past && pop) pop.remove();
+    homePitchScroll();
   }, { threshold: [0, 0.01, 0.2] });
   homePitchObs.observe(work);
   window.addEventListener('scroll', homePitchScroll, { passive: true });
@@ -1638,12 +1635,17 @@ function homePitchScroll() {
   if (location.hash.startsWith('#project-')) return;
   const past = work.getBoundingClientRect().top < window.innerHeight * 0.6;
   const pop = document.getElementById('pitchPop');
-  if (past && !pop) pitchPopup(homePitch);
+  if (past && !pop && !pitchSeen()) pitchPopup(homePitch);
   if (!past && pop) pop.remove();
 }
+/* the popup opens by itself only once per visit; after that it never pops up again on the homepage,
+   and on a project page it waits as a folded tab the visitor can open */
+let pitchShownOnce = false;
+function pitchSeen() { if (pitchShownOnce) return true; try { return sessionStorage.getItem('pitchSeen') === '1'; } catch (e) { return false; } }
+function markPitchSeen() { pitchShownOnce = true; try { sessionStorage.setItem('pitchSeen', '1'); } catch (e) {} }
 /* ---- floating "award-winning pitches" popup on a project page ---- */
 function pitchPopup(p) {
-  const old = document.getElementById('pitchPop'); if (old) old.remove();
+  const old = document.getElementById('pitchPop'); const wasOpen = old ? old.classList.contains('open') : null; if (old) old.remove();
   const list = (Array.isArray(p && p.pitches) ? p.pitches : []).filter(x => x && (x.fileId || x.url));
   if (!list.length || (canEdit && pageEditing)) return;
   const noteEl = x => {
@@ -1666,8 +1668,9 @@ function pitchPopup(p) {
         x.subtitle && x.showTitle ? h('p', { class: 'pps' }, txt(x.subtitle)) : null,
         noteEl(x));
     })));
-  if (matchMedia('(max-width:700px)').matches) { box.classList.remove('open'); box.querySelector('.pptab').setAttribute('aria-expanded', 'false'); }
+  if (wasOpen === true && !matchMedia('(max-width:700px)').matches) {} else if (wasOpen === false || pitchSeen() || matchMedia('(max-width:700px)').matches) { box.classList.remove('open'); box.querySelector('.pptab').setAttribute('aria-expanded', 'false'); }
   document.body.append(box);
+  markPitchSeen();
 }
 function watchProject(id) {
   if (currentProject === id) return;
