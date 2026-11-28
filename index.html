@@ -692,7 +692,7 @@ body.journal .page .psec .coverlink.extra .cover{max-height:min(48vh,400px)}
 .ppopen{position:absolute;right:8px;bottom:8px;padding:4px 10px;border-radius:999px;background:#1b1b1bd9;color:#fff;font:600 12.5px/1.2 "Source Sans 3",Arial,sans-serif}
 .ppt{margin:8px 0 0;font:400 22px/1.1 "Times New Roman",Times,serif}
 .pps{margin:3px 0 0;font-size:13.5px;line-height:1.4;color:#555}
-.ppnote{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#fff1c9;font-size:14px;line-height:1.4;color:#3a2f12}
+.ppnote{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:#fff1c9;font-size:14px;line-height:1.4;color:#3a2f12}
 .ppnote a{color:#0055A4;font-weight:700;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.pitchpop,.pptab{animation:none}}
 </style>
@@ -1588,9 +1588,9 @@ function pitchPopup(p) {
     h('div', { class: 'ppbody' }, list.map(x => {
       const href = x.fileId ? blob(x.fileId) : x.url.trim();
       return h('div', { class: 'ppitem' },
-        h('a', { class: 'ppthumb', href, target: '_blank', rel: 'noopener', 'aria-label': 'Open ' + txt(x.title) }, x.thumbId ? h('img', { src: blob(x.thumbId), alt: '' }) : null, h('span', { class: 'ppopen' }, 'Open deck ↗')),
-        h('p', { class: 'ppt' }, txt(x.title)),
-        x.subtitle ? h('p', { class: 'pps' }, txt(x.subtitle)) : null,
+        h('a', { class: 'ppthumb', href, target: '_blank', rel: 'noopener', 'aria-label': 'Open the deck' }, x.thumbId ? h('img', { src: blob(x.thumbId), alt: '' }) : null, h('span', { class: 'ppopen' }, 'Open deck ↗')),
+        x.title && x.showTitle ? h('p', { class: 'ppt' }, txt(x.title)) : null,
+        x.subtitle && x.showTitle ? h('p', { class: 'pps' }, txt(x.subtitle)) : null,
         noteEl(x));
     })));
   if (matchMedia('(max-width:700px)').matches) { box.classList.remove('open'); box.querySelector('.pptab').setAttribute('aria-expanded', 'false'); }
