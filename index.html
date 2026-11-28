@@ -635,6 +635,7 @@ body.journal .toc-h{font-family:"Source Sans 3","Source Sans Pro",Arial,sans-ser
 @media (max-width:860px){.vin .vtip{display:none!important}}
 body.journal .coverlink.extra{transform:rotate(2.2deg);margin-top:-6px}
 body.journal .page .psec .coverlink.extra .cover{max-height:min(48vh,400px)}
+.hhi{font-weight:600;color:#1b1b1b}
 </style>
 </head>
 <body>
@@ -941,7 +942,7 @@ function renderHome() {
     h('h1', { class: 'hname' }, h('span', { class: 'sr' }, 'Dr. '), 'Harsimrat Kaur'),
     h('p', { class: 'hrole' }, 'GTM for healthtech startups'),
     h('p', { class: 'hvn' }, 'Dentist · Epidemiologist · Operator'),
-    h('p', { class: 'hmono' }, 'i’m simrat -- a dentist, johns hopkins public health researcher, startup operator and big-time yapper. i help health tech startups go to market with clinicians and patients at the centre.'),
+    h('p', { class: 'hmono' }, h('b', { class: 'hhi' }, 'Hi! I’m Simrat'), h('br'), 'A healthtech startup operator, a clinician, johns hopkins public health researcher, and big-time yapper. I help health tech startups go to market with clinicians and patients at the centre of their strategy.'),
     h('div', { class: 'hbtns' },
       h('a', { href: '#work', onclick: goTo('#work'), 'aria-label': 'Work', title: 'Work' }, svg(ICONS.work)),
       h('a', { href: '#project-card-slow-down', 'aria-label': 'About me', title: 'About me' }, svg(ICONS.me)),
