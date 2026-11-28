@@ -600,6 +600,11 @@ body.journal .music{margin:0;box-shadow:none;border-radius:6px}
 body.journal .page .ptitle,body.journal .hero .ptitle{font:400 clamp(58px,7vw,100px)/.92 Lamour,Caveat,serif}
 body.journal .psec-h{font:400 clamp(42px,4.4vw,62px)/.95 Lamour,Caveat,serif}
 @media (max-width:860px){.hname{font-size:clamp(64px,19vw,96px)}}
+
+/* Lamour comes in one thin weight: thicken it with a stroke so it reads bold */
+.hname,.hlogo,.sbar h2,.wt,.hbig,.gtm h2,.gproof b,body.journal .page .ptitle,body.journal .hero .ptitle,body.journal .psec-h{-webkit-text-stroke:.045em currentColor;paint-order:stroke fill;letter-spacing:.01em}
+.hname{-webkit-text-stroke-width:.035em}
+.wt,.gproof b,.hlogo{-webkit-text-stroke-width:.05em}
 </style>
 </head>
 <body>
