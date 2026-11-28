@@ -1018,26 +1018,28 @@ function drawThreads() {
   if (!M.width) return;
   th.setAttribute('viewBox', `0 0 ${D.width} ${D.height}`); th.setAttribute('width', D.width); th.setAttribute('height', D.height);
   /* like electrodes: many thin coloured threads taped across her scalp, hanging slack to each piece of work */
-  const hx = M.left - D.left + M.width * 0.445, hy = M.top - D.top + M.height * 0.38, rx = M.width * 0.15, ry = M.height * 0.13;
-  const objs = [...desk.querySelectorAll('.hobj')].filter(o => o.getBoundingClientRect().width);
+  const hx = M.left - D.left + M.width * 0.445, hy = M.top - D.top + M.height * 0.38, rx = M.width * 0.11, ry = M.height * 0.1;
+  const objs = [...desk.querySelectorAll('.hobj')].filter(o => o.getBoundingClientRect().width).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
   const COL = ['#b5291f', '#1f6f43', '#24458f', '#1b1b1b', '#c9a227', '#c0392b', '#2b6cb0', '#7a1f2b'];
   const wide = D.width > 860, threads = [], tabs = [];
   objs.forEach((o, i) => {
     const r = o.getBoundingClientRect();
-    const tx0 = r.left - D.left + r.width / 2, ty = r.top - D.top + Math.min(r.height * 0.14, 22);
+    const rightOfHead = r.left - D.left > hx + rx * 0.6;
+    const tx0 = rightOfHead ? r.left - D.left + 4 : r.left - D.left + r.width / 2;
+    const ty = rightOfHead ? r.top - D.top + r.height * 0.6 : r.top - D.top + Math.min(r.height * 0.14, 22);
     for (let k = 0; k < 1; k++) {
       const n = i, N = objs.length;
       const a = Math.PI * (1.12 + 0.76 * ((n + 0.5) / N));      /* spread across the top of the head */
       const sx = hx + rx * Math.cos(a) * (k ? 0.75 : 1), sy = hy + ry * Math.sin(a) * (k ? 0.85 : 1);
-      const tx = tx0 + (k ? 10 : -10);
+      const tx = tx0;
       let cy;
       if (wide && tx < D.width * 0.36) cy = (D.height * 0.9 * 4 - sy - ty) / 2;   /* slack hangs below the intro text */
-      else cy = Math.max(sy, ty) + 50 + Math.abs(tx - sx) * 0.18 + k * 25;
-      const cxq = (sx + tx) / 2 + (k ? 25 : -25);
+      else if (rightOfHead) cy = Math.min(sy, ty) - 20;
+      else cy = Math.max(sy, ty) + 30 + Math.abs(tx - sx) * 0.12;
+      const cxq = (sx + tx) / 2;
       threads.push(`<path d="M${sx.toFixed(1)} ${sy.toFixed(1)} Q${cxq.toFixed(1)} ${cy.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" stroke="${COL[n % COL.length]}"/>`);
       tabs.push(`<rect x="${(sx - 5).toFixed(1)}" y="${(sy - 3.5).toFixed(1)}" width="10" height="7" rx="1.5" transform="rotate(${((a * 180 / Math.PI) - 270).toFixed(0)} ${sx.toFixed(1)} ${sy.toFixed(1)})"/>`);
     }
-    threads.push(`<circle cx="${tx0.toFixed(1)}" cy="${ty.toFixed(1)}" r="3.2"/>`);
   });
   th.innerHTML = `<g class="tl" fill="none" stroke-width="1.15" stroke-linecap="round">${threads.join('')}</g><g class="tabs">${tabs.join('')}</g>`;
 }
