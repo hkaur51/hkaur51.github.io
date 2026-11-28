@@ -1032,7 +1032,7 @@ function polaroid(b, cap, cls) {
   if (!b || !b.imageId) return null;
   const href = linkFor(b);
   return h(href ? 'a' : 'div', { class: 'hobj pol ' + cls, href, 'aria-label': href ? (b.title || cap || 'Open') : null },
-    h('span', { class: 'ptape', 'aria-hidden': 'true' }), h('img', { src: blob(b.imageId), alt: '' }), cap ? h('span', { class: 'pcap' }, cap) : h('span', { class: 'pcap', 'aria-hidden': 'true' }, '\u00a0'));
+    h('span', { class: 'ptape', 'aria-hidden': 'true' }), h('img', { src: b.imageId === 'about-street' ? 'about-street.webp' : blob(b.imageId), alt: '' }), cap ? h('span', { class: 'pcap' }, cap) : h('span', { class: 'pcap', 'aria-hidden': 'true' }, '\u00a0'));
 }
 function renderHome() {
   const home = $('#home'); if (!home) return;
@@ -1115,7 +1115,7 @@ function renderHome() {
         h('p', null, 'When I was younger, my teachers called me Miss Question Mark because my hand was always up.'),
         h('p', null, 'I trained as a dentist in India, studied global disease epidemiology at Johns Hopkins, built my own startup, and now lead growth and operations as the first hire at another.'),
         h('a', { class: 'hlink', href: '#project-card-slow-down' }, 'Read the whole story →')),
-      polaroid(boxes.find(b => b.id === 'card-earth-music'), '', 'habpol')));
+      polaroid({ ...(boxes.find(b => b.id === 'card-earth-music') || {}), imageId: 'about-street' }, '', 'habpol')));
   /* contact */
   const foot = h('footer', { class: 'hfoot' }, bar('Say hi', null),
     h('div', { class: 'hfin' },
