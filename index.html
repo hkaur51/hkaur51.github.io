@@ -643,6 +643,13 @@ body.journal .page .psec .coverlink.extra .cover{max-height:min(48vh,400px)}
 .threads .tb{stroke:#a3241b;stroke-width:1.7;opacity:.85}
 .threads .th{stroke:#e98a7d;stroke-width:.6;stroke-dasharray:2.5 3.5;opacity:.9}
 .threads circle{fill:#a3241b;stroke:none}
+.threads{z-index:7!important}
+.desk .hcenter{z-index:8!important}
+.threads .tl path{opacity:.85}
+.threads circle{fill:#1b1b1b}
+.threads .tabs rect{fill:#fff;stroke:#00000022;stroke-width:.6;filter:drop-shadow(0 1px 1px #0003)}
+.desk .hobj{z-index:9}
+.desk a.hobj:hover{z-index:10}
 </style>
 </head>
 <body>
@@ -947,7 +954,6 @@ function renderHome() {
   const center = h('div', { class: 'hcenter' },
     h('h1', { class: 'hname' }, h('span', { class: 'sr' }, 'Dr. '), 'Harsimrat Kaur'),
     h('p', { class: 'hrole' }, 'GTM for healthtech startups'),
-    h('p', { class: 'hvn' }, 'Dentist · Epidemiologist · Operator'),
     h('p', { class: 'hmono' }, h('b', { class: 'hhi' }, 'Hi! I’m Simrat'), h('br'), 'A healthtech startup operator, a clinician, johns hopkins public health researcher, and big-time yapper. I help health tech startups go to market with clinicians and patients at the centre of their strategy.'),
     h('div', { class: 'hbtns' },
       h('a', { href: '#work', onclick: goTo('#work'), 'aria-label': 'Work', title: 'Work' }, svg(ICONS.work)),
@@ -1010,28 +1016,29 @@ function drawThreads() {
   const D = desk.getBoundingClientRect(), M = me.getBoundingClientRect();
   if (!M.width) return;
   th.setAttribute('viewBox', `0 0 ${D.width} ${D.height}`); th.setAttribute('width', D.width); th.setAttribute('height', D.height);
-  const cx = M.left - D.left + M.width * 0.44, cy = M.top - D.top + M.height * 0.27;
+  /* like electrodes: many thin coloured threads taped across her scalp, hanging slack to each piece of work */
+  const hx = M.left - D.left + M.width * 0.445, hy = M.top - D.top + M.height * 0.38, rx = M.width * 0.15, ry = M.height * 0.13;
   const objs = [...desk.querySelectorAll('.hobj')].filter(o => o.getBoundingClientRect().width);
-  const parts = [];
+  const COL = ['#b5291f', '#1f6f43', '#24458f', '#1b1b1b', '#c9a227', '#c0392b', '#2b6cb0', '#7a1f2b'];
+  const wide = D.width > 860, threads = [], tabs = [];
   objs.forEach((o, i) => {
     const r = o.getBoundingClientRect();
-    const tx = r.left - D.left + r.width / 2, ty = r.top - D.top + Math.min(r.height * 0.16, 24);
-    const spread = (i - (objs.length - 1) / 2) / Math.max(1, objs.length - 1);
-    const sx = cx + spread * M.width * 0.16, sy = cy + Math.abs(spread) * M.height * 0.05;
-    const wide = D.width > 860;
-    let d;
-    if (wide && tx < D.width * 0.36) {
-      /* left-side work: the thread rises out of her head, runs above the name, then drops to the card */
-      const topY = D.height * 0.085 + (i % 4) * 11;
-      const mx = D.width * (0.5 + spread * 0.04);
-      d = `M${sx.toFixed(1)} ${sy.toFixed(1)} C${(sx + 10).toFixed(1)} ${(topY + 160).toFixed(1)} ${(sx - 40).toFixed(1)} ${topY.toFixed(1)} ${mx.toFixed(1)} ${topY.toFixed(1)} C${(tx + 140).toFixed(1)} ${topY.toFixed(1)} ${tx.toFixed(1)} ${Math.max(topY + 30, ty - 120).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
-    } else {
-      const lift = 90 + (i % 3) * 35;
-      d = `M${sx.toFixed(1)} ${sy.toFixed(1)} C${(sx + spread * 60).toFixed(1)} ${(sy - lift).toFixed(1)} ${(tx + (sx - tx) * 0.35).toFixed(1)} ${(Math.min(ty, sy) - 40 + (i % 2) * 70).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+    const tx0 = r.left - D.left + r.width / 2, ty = r.top - D.top + Math.min(r.height * 0.14, 22);
+    for (let k = 0; k < 2; k++) {
+      const n = i * 2 + k, N = objs.length * 2;
+      const a = Math.PI * (1.12 + 0.76 * ((n + 0.5) / N));      /* spread across the top of the head */
+      const sx = hx + rx * Math.cos(a) * (k ? 0.75 : 1), sy = hy + ry * Math.sin(a) * (k ? 0.85 : 1);
+      const tx = tx0 + (k ? 10 : -10);
+      let cy;
+      if (wide && tx < D.width * 0.36) cy = (D.height * 0.9 * 4 - sy - ty) / 2;   /* slack hangs below the intro text */
+      else cy = Math.max(sy, ty) + 50 + Math.abs(tx - sx) * 0.18 + k * 25;
+      const cxq = (sx + tx) / 2 + (k ? 25 : -25);
+      threads.push(`<path d="M${sx.toFixed(1)} ${sy.toFixed(1)} Q${cxq.toFixed(1)} ${cy.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" stroke="${COL[n % COL.length]}"/>`);
+      tabs.push(`<rect x="${(sx - 5).toFixed(1)}" y="${(sy - 3.5).toFixed(1)}" width="10" height="7" rx="1.5" transform="rotate(${((a * 180 / Math.PI) - 270).toFixed(0)} ${sx.toFixed(1)} ${sy.toFixed(1)})"/>`);
     }
-    parts.push(`<path class="tb" d="${d}"/><path class="th" d="${d}"/><circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="3"/>`);
+    threads.push(`<circle cx="${tx0.toFixed(1)}" cy="${ty.toFixed(1)}" r="3.2"/>`);
   });
-  th.innerHTML = `<g fill="none" stroke-linecap="round">${parts.join('')}</g>`;
+  th.innerHTML = `<g class="tl" fill="none" stroke-width="1.15" stroke-linecap="round">${threads.join('')}</g><g class="tabs">${tabs.join('')}</g>`;
 }
 window.addEventListener('resize', () => requestAnimationFrame(drawThreads));
 if (document.fonts) document.fonts.ready.then(() => drawThreads());
