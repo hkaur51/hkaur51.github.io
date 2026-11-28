@@ -75,7 +75,7 @@
     "frame": false,
     "height": 11.848,
     "id": "card-nothing-changes",
-    "imageId": "9626454d822599ad53b02e10f413c0a1",
+    "imageId": "89e6082a5c3fad029ee98fa7d00b496c",
     "left": 50.951,
     "linkType": "page",
     "rotate": 2.5,
@@ -433,12 +433,7 @@
     "body": "## Zealth-AI (YC W21) \u00b7 Sep to Nov 2021\nGTM for a Y Combinator health tech SaaS platform building remote monitoring for cancer patients, focused on LinkedIn and Facebook.\n\n## Odigio Careers, India \u00b7 Marketing/Operations associate, 1st hire\n- Built the Instagram page from scratch: aesthetic, colors, ideation and execution\n- Produced founder-led videos and podcasts\n- Grew followers 6x and clientele 3x through Instagram content alone, in under six months\n- Helped build product-market fit",
     "heading": "Marketing associate: Zealth-AI and Odigio Careers",
     "imageId": "c701cf02c646562064f3136708e3a8fc",
-    "links": [
-     {
-      "label": "Zealth-AI",
-      "url": "https://zealth-ai.com/"
-     }
-    ],
+    "links": [],
     "subtitle": "Digital and social media marketing"
    }
   ],
