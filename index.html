@@ -1029,8 +1029,11 @@ function drawThreads() {
     const ty = rightOfHead ? r.top - D.top + r.height * 0.6 : r.top - D.top + Math.min(r.height * 0.14, 22);
     for (let k = 0; k < 1; k++) {
       const n = i, N = objs.length;
-      const a = Math.PI * (1.12 + 0.76 * ((n + 0.5) / N));      /* spread across the top of the head */
-      const sx = hx + rx * Math.cos(a) * (k ? 0.75 : 1), sy = hy + ry * Math.sin(a) * (k ? 0.85 : 1);
+      const a = Math.PI * (1.12 + 0.76 * ((n + 0.5) / N));
+      /* each thread starts at its own height behind her body, so they leave the photo already apart (no visible knot) */
+      const leftT = tx0 < hx - rx;
+      const sx = M.left - D.left + M.width * (leftT ? 0.4 : 0.5);
+      const sy = M.top - D.top + M.height * (0.5 + 0.075 * n);
       const tx = tx0;
       let cy;
       if (wide && tx < D.width * 0.36) cy = (D.height * 0.9 * 4 - sy - ty) / 2;   /* slack hangs below the intro text */
