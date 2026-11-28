@@ -938,8 +938,8 @@ function goTo(sel) { return e => { e.preventDefault(); const el = $(sel); if (el
 function polaroid(b, cap, cls) {
   if (!b || !b.imageId) return null;
   const href = linkFor(b);
-  return h(href ? 'a' : 'div', { class: 'hobj pol ' + cls, href, 'aria-label': href ? (b.title || cap) : null },
-    h('span', { class: 'ptape', 'aria-hidden': 'true' }), h('img', { src: blob(b.imageId), alt: '' }), h('span', { class: 'pcap' }, cap));
+  return h(href ? 'a' : 'div', { class: 'hobj pol ' + cls, href, 'aria-label': href ? (b.title || cap || 'Open') : null },
+    h('span', { class: 'ptape', 'aria-hidden': 'true' }), h('img', { src: blob(b.imageId), alt: '' }), cap ? h('span', { class: 'pcap' }, cap) : h('span', { class: 'pcap', 'aria-hidden': 'true' }, '\u00a0'));
 }
 function renderHome() {
   const home = $('#home'); if (!home) return;
@@ -1021,7 +1021,7 @@ function renderHome() {
         h('p', null, 'when i was younger, my teachers called me miss question mark because my hand was always up.'),
         h('p', null, 'i trained as a dentist in india, studied global disease epidemiology at johns hopkins, built my own startup, and now lead growth and operations as the first hire at another.'),
         h('a', { class: 'hlink', href: '#project-card-slow-down' }, 'read the whole story →')),
-      polaroid(boxes.find(b => b.id === 'card-earth-music'), 'on stage, hosting', 'habpol')));
+      polaroid(boxes.find(b => b.id === 'card-earth-music'), '', 'habpol')));
   /* contact */
   const foot = h('footer', { class: 'hfoot' }, bar('say hi', null),
     h('div', { class: 'hfin' },
