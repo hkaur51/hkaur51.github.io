@@ -526,33 +526,65 @@
     "title": "Pertussis deaths in vital registration data",
     "note": "Accepted at ISPPD 2026, the premier global scientific meeting on pneumonia and pneumococcal disease, held every two years",
     "fileId": "3395e22559c17135afce69e200ece4c9",
-    "thumbId": "a16fe96e77e6ed3152753d74dde9b3c8"
+    "thumbId": "a16fe96e77e6ed3152753d74dde9b3c8",
+    "noteLinks": [
+     {
+      "text": "ISPPD 2026",
+      "url": "https://isppd.kenes.com/"
+     }
+    ]
    },
    {
     "title": "DYSA.AI",
-    "note": "Won $2,500, 1st among 40+ teams at the Johns Hopkins accelerator demo day",
+    "note": "Won $2,500, 1st among 40+ teams at the demo day of Johns Hopkins FastForward, ranked No. 10 on TIME's list of America's best incubators and accelerators",
     "fileId": "1d1fab2f68dbe5b02fec7aa86bf7ad8e",
-    "thumbId": "54c5b88a7c281f64b8f2c2d08e7a0b31"
+    "thumbId": "54c5b88a7c281f64b8f2c2d08e7a0b31",
+    "noteLinks": [
+     {
+      "text": "Johns Hopkins FastForward",
+      "url": "https://ventures.jhu.edu/fastforward/"
+     },
+     {
+      "text": "TIME's list",
+      "url": "https://time.com/article/2026/08/18/americas-best-incubators-accelerators-2026/"
+     }
+    ]
    },
    {
     "title": "Don't do it yourself",
     "note": "Won 1st place overall at the ADAI national conference",
     "fileId": "c955b2aac6edc10bdcf30641ecdb0a5e",
-    "thumbId": "5ad6759ada17bba2a683ccdffd1d3aa2"
+    "thumbId": "5ad6759ada17bba2a683ccdffd1d3aa2",
+    "noteLinks": [
+     {
+      "text": "1st place overall",
+      "url": "https://manipal.edu/mcods-mangalore/news-events/award-in-e-poster-presentatation/award-in-e-poster-presentatation--ug-category.html"
+     }
+    ]
    },
    {
     "title": "This is Rahul",
     "note": "Got me an interview with The Foundery by Nikhil Kamath",
-    "linkText": "Foundery",
-    "linkUrl": "https://thefoundery.in/",
     "fileId": "e37d5c46945daaf59d5399aa19b8f079",
-    "thumbId": "b8ef5b5e8a8ee5e3110fa2fd395a2d4f"
+    "thumbId": "b8ef5b5e8a8ee5e3110fa2fd395a2d4f",
+    "noteLinks": [
+     {
+      "text": "Foundery",
+      "url": "https://thefoundery.in/"
+     }
+    ]
    },
    {
     "title": "Quitbucks",
     "note": "2nd place in the Hult Prize on-campus round at Manipal Academy of Higher Education",
     "fileId": "3ea54e040a0eb70737e115d71ee6a638",
-    "thumbId": "48fb81908af6f859f92d90e1f4701fbe"
+    "thumbId": "48fb81908af6f859f92d90e1f4701fbe",
+    "noteLinks": [
+     {
+      "text": "Hult Prize",
+      "url": "https://www.hultprize.org/"
+     }
+    ]
    },
    {
     "title": "Datun biting",
