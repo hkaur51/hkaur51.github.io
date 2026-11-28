@@ -1,10 +1,10 @@
 """Builds the GitHub Pages copy of the portfolio from the artifact's source (index.src.html) and a data snapshot."""
 import json, re, shutil, os
 R = '/home/claude/portfolio-hk'; S = '/home/claude/site'
-BASE = 'https://hkaur51.github.io/portfolio-hk/'
+BASE = 'https://hkaur51.github.io/'
 media = json.load(open('/home/claude/portfolio-hk/_src/media_map.json'))
 data = json.load(open(f'{R}/_src/data.json'))
-txt = json.dumps(data)
+txt = json.dumps(data).replace('https://hkaur51.github.io/portfolio-hk/', 'https://hkaur51.github.io/')
 txt = re.sub(r'/_blob/([A-Za-z0-9]+)', lambda m: BASE + media[m.group(1)], txt)  # links to uploaded files
 data = json.loads(txt)
 s = open(f'{S}/index.src.html').read()
