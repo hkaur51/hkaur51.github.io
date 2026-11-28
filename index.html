@@ -585,7 +585,7 @@ body.journal .music{margin:0;box-shadow:none;border-radius:6px}
 .desk{isolation:isolate}
 .desk .hcenter{z-index:5}
 .hcenter::before{content:"";position:absolute;inset:-14% -12%;z-index:-1;background:radial-gradient(closest-side,#fbf9f4 0,#fbf9f4f2 62%,#fbf9f400 100%);pointer-events:none}
-@media (max-width:860px){.hcenter{position:relative}.hcenter::before{inset:-6% -4%}}
+@media (max-width:860px){.hcenter{position:relative;left:auto!important;top:auto!important;transform:none!important}.hcenter::before{inset:-6% -4%}}
 @media (max-width:860px){.desk{position:relative}}
 
 /* ---- key font: Lamour ---- */
@@ -656,6 +656,24 @@ body.journal .page .psec .coverlink.extra .cover{max-height:min(48vh,400px)}
 .fold span{font-size:14px!important}
 @media (max-width:860px){.vin{width:62%}.fold{width:78%}}
 .vcap{white-space:nowrap;left:50%!important;right:auto!important;transform:translateX(-50%)}
+@media (max-width:860px){
+  .threads{display:none!important}
+  .hobjs{gap:26px 18px;margin-top:30px}
+  .hobj.pol{width:86%!important;justify-self:center}
+  .pcap{font-size:14px!important;padding:8px 0 10px}
+  .vin{width:58%!important;margin-bottom:30px}
+  .fold{width:56%!important}
+  .snote{padding:18px 14px 14px;font-size:15px!important}
+  .drop{width:min(100%,280px)!important}
+  .drop img{display:none}
+  .hme{margin:22px auto -40px}
+  .wgrid{gap:30px;padding:28px 18px 44px}
+  .wimg{aspect-ratio:16/9}
+  .wt{font-size:28px!important}
+  .sbar{padding:14px 18px}
+  .gtmwrap .gtm{margin-inline:16px;width:auto;box-shadow:5px 5px 0 #1b1b1b}
+  .hbig{font-size:44px!important}
+}
 </style>
 </head>
 <body>
