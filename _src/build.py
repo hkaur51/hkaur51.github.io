@@ -2,7 +2,7 @@
 import json, re, shutil, os
 R = '/home/claude/portfolio-hk'; S = '/home/claude/site'
 BASE = 'https://hkaur51.github.io/portfolio-hk/'
-media = json.load(open('/tmp/media_map.json'))
+media = json.load(open('/home/claude/portfolio-hk/_src/media_map.json'))
 data = json.load(open(f'{R}/_src/data.json'))
 txt = json.dumps(data)
 txt = re.sub(r'/_blob/([A-Za-z0-9]+)', lambda m: BASE + media[m.group(1)], txt)  # links to uploaded files
