@@ -707,6 +707,19 @@ body.journal .gvisit:hover{background:var(--strong)}
 body.journal .gtext{font:400 17px/1.6 "Source Sans 3","Source Sans Pro",Arial,sans-serif;color:#2b2a27}
 body.journal .gthumbs{max-width:100%}
 @media (max-width:820px){body.journal .gpin{grid-template-columns:1fr}}
+.threads .tl{mix-blend-mode:multiply}
+.threads .tl path{opacity:.9!important}
+/* cute sticker buttons */
+.hbtns{gap:18px!important;margin-top:28px!important}
+.hbtns a{position:relative;width:56px!important;height:56px!important;border-radius:42% 58% 52% 48% / 55% 45% 55% 45%!important;color:#fff!important;box-shadow:0 0 0 3px #fff,0 6px 14px #0000001f!important;transition:transform .25s cubic-bezier(.3,1.6,.5,1)!important}
+.hbtns a:nth-child(1){background:#2f6fae!important;transform:rotate(-6deg)}
+.hbtns a:nth-child(2){background:#f0b12e!important;color:#3a2a05!important;transform:rotate(4deg)}
+.hbtns a:nth-child(3){background:#c23b2a!important;transform:rotate(-3deg)}
+.hbtns a:hover,.hbtns a:focus-visible{transform:rotate(0) translateY(-5px) scale(1.08)!important}
+.hbtns svg{width:26px!important;height:26px!important}
+.hbtns svg *{stroke-width:2!important}
+.hbtns a::after{content:attr(title);position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 12.5px/1 "Source Sans 3","Source Sans Pro",Arial,sans-serif;color:#555;letter-spacing:.02em}
+.hbtns{padding-bottom:22px}
 </style>
 </head>
 <body>
@@ -1013,9 +1026,9 @@ function renderHome() {
     h('p', { class: 'hrole' }, 'GTM for healthtech startups'),
     h('p', { class: 'hmono' }, h('b', { class: 'hhi' }, 'Hi! I’m Simrat'), h('br'), 'A healthtech startup operator, a clinician, Johns Hopkins public health researcher, and big-time yapper. I help health tech startups go to market with clinicians and patients at the centre of their strategy.'),
     h('div', { class: 'hbtns' },
-      h('a', { href: '#work', onclick: goTo('#work'), 'aria-label': 'Work', title: 'Work' }, svg(ICONS.work)),
-      h('a', { href: '#project-card-slow-down', 'aria-label': 'About me', title: 'About me' }, svg(ICONS.me)),
-      h('a', { href: MAILTO, 'aria-label': 'Email me', title: 'Say hi' }, svg(ICONS.mail))));
+      h('a', { href: '#work', onclick: goTo('#work'), 'aria-label': 'Work', title: 'work' }, svg(ICONS.work)),
+      h('a', { href: '#project-card-slow-down', 'aria-label': 'About me', title: 'about me' }, svg(ICONS.me)),
+      h('a', { href: MAILTO, 'aria-label': 'Email me', title: 'say hi' }, svg(ICONS.mail))));
   const meVid = h('a', { class: 'hme', href: '#project-card-slow-down', 'aria-label': 'About me' }, h('picture', null, h('source', { srcset: 'me-still-v1.webp', media: '(prefers-reduced-motion: reduce)' }), h('img', { src: 'me-v1.webp', alt: 'Simrat, smiling in sunglasses, hair blowing in the wind' })), h('span', { class: 'hmetag' }, 'hi, that’s me ↗'));
   const hero = h('section', { class: 'desk', 'aria-label': 'Introduction' }, center, meVid, objs,
     h('a', { class: 'hdown', href: '#work', onclick: goTo('#work'), 'aria-label': 'Scroll to work' }, '⌄'));
@@ -1076,7 +1089,7 @@ function drawThreads() {
   /* like electrodes: many thin coloured threads taped across her scalp, hanging slack to each piece of work */
   const hx = M.left - D.left + M.width * 0.445, hy = M.top - D.top + M.height * 0.62, rx = M.width * 0.06, ry = M.height * 0.05;
   const objs = [...desk.querySelectorAll('.hobj')].filter(o => o.getBoundingClientRect().width).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
-  const COL = ['#b5291f', '#1f6f43', '#24458f', '#1b1b1b', '#c9a227', '#c0392b', '#2b6cb0', '#7a1f2b'];
+  const COL = ['#2f6fae', '#f0b12e', '#c23b2a', '#1f8a4f'];
   const wide = D.width > 860, threads = [], tabs = [];
   objs.forEach((o, i) => {
     const r = o.getBoundingClientRect();
@@ -1095,12 +1108,17 @@ function drawThreads() {
       if (wide && tx < D.width * 0.36) cy = (D.height * 0.9 * 4 - sy - ty) / 2;   /* slack hangs below the intro text */
       else if (rightOfHead) cy = Math.min(sy, ty) - 20;
       else cy = Math.max(sy, ty) + 30 + Math.abs(tx - sx) * 0.12;
-      const cxq = (sx + tx) / 2;
-      threads.push(`<path d="M${sx.toFixed(1)} ${sy.toFixed(1)} Q${cxq.toFixed(1)} ${cy.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" stroke="${COL[n % COL.length]}"/>`);
+      /* a soft meandering ribbon, like a crayon path: cubic S-curve with a gentle sway */
+      const dx = tx - sx, dy = ty - sy, L = Math.hypot(dx, dy) || 1, px = -dy / L, py = dx / L;
+      const amp = Math.min(70, L * 0.14) * (n % 2 ? 1 : -1);
+      let c1x, c1y, c2x, c2y;
+      if (wide && tx < D.width * 0.36) { c1x = sx - D.width * 0.1; c1y = D.height * (0.99 + (n % 3) * 0.02); c2x = tx + D.width * 0.14; c2y = D.height * (0.96 - (n % 2) * 0.05); }
+      else { c1x = sx + dx * 0.33 + px * amp; c1y = sy + dy * 0.33 + py * amp + (rightOfHead ? 0 : 30); c2x = sx + dx * 0.66 - px * amp; c2y = sy + dy * 0.66 - py * amp; }
+      threads.push(`<path d="M${sx.toFixed(1)} ${sy.toFixed(1)} C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" stroke="${COL[n % COL.length]}"/>`);
       tabs.push(`<rect x="${(sx - 5).toFixed(1)}" y="${(sy - 3.5).toFixed(1)}" width="10" height="7" rx="1.5" transform="rotate(${((a * 180 / Math.PI) - 270).toFixed(0)} ${sx.toFixed(1)} ${sy.toFixed(1)})"/>`);
     }
   });
-  th.innerHTML = `<g class="tl" fill="none" stroke-width="1.15" stroke-linecap="round">${threads.join('')}</g><g class="tabs">${tabs.join('')}</g>`;
+  th.innerHTML = `<defs><filter id="crayon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.55 1.1" result="gm"/><feComposite in="d" in2="gm" operator="in"/></filter></defs><g class="tl" fill="none" stroke-width="7" stroke-linecap="round" filter="url(#crayon)">${threads.join('')}</g>`;
 }
 window.addEventListener('resize', () => requestAnimationFrame(drawThreads));
 if (document.fonts) document.fonts.ready.then(() => drawThreads());
