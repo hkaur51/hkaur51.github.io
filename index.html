@@ -1018,7 +1018,7 @@ function drawThreads() {
   if (!M.width) return;
   th.setAttribute('viewBox', `0 0 ${D.width} ${D.height}`); th.setAttribute('width', D.width); th.setAttribute('height', D.height);
   /* like electrodes: many thin coloured threads taped across her scalp, hanging slack to each piece of work */
-  const hx = M.left - D.left + M.width * 0.445, hy = M.top - D.top + M.height * 0.38, rx = M.width * 0.11, ry = M.height * 0.1;
+  const hx = M.left - D.left + M.width * 0.445, hy = M.top - D.top + M.height * 0.62, rx = M.width * 0.06, ry = M.height * 0.05;
   const objs = [...desk.querySelectorAll('.hobj')].filter(o => o.getBoundingClientRect().width).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
   const COL = ['#b5291f', '#1f6f43', '#24458f', '#1b1b1b', '#c9a227', '#c0392b', '#2b6cb0', '#7a1f2b'];
   const wide = D.width > 860, threads = [], tabs = [];
