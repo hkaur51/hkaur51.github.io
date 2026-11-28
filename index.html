@@ -714,6 +714,8 @@ body.journal .page .psec .coverlink.extra .cover{max-height:min(48vh,400px)}
 .pcap{font:400 clamp(19px,1.55vw,24px)/1.1 Mynerve,"Marker Felt",cursive!important;color:#1f1f24!important;transform:rotate(-1.5deg);padding:11px 4px 15px!important}
 .o2 .pcap{transform:rotate(1deg)}.o3 .pcap{transform:rotate(-.5deg)}
 @media (max-width:860px){.pcap{font-size:19px!important;padding:9px 4px 12px!important}}
+.fold span{font:400 clamp(20px,1.6vw,25px)/1.1 Mynerve,"Marker Felt",cursive!important;background:none!important;padding:0!important;color:#1f1f24;transform:rotate(-2deg)}
+@media (max-width:860px){.fold span{font-size:20px!important}}
 /* award-winning pitches popup */
 .pitchpop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;width:min(320px,calc(100vw - 36px));background:#fffdf6;border:1.5px solid #1b1b1b;border-radius:16px;box-shadow:6px 6px 0 #1b1b1b,0 18px 40px #0000002e;font-family:"Source Sans 3","Source Sans Pro",Arial,sans-serif;color:#1b1b1b;overflow:hidden;animation:ppin .6s cubic-bezier(.2,.9,.2,1.2) .5s both}
 @keyframes ppin{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
@@ -1059,7 +1061,7 @@ function renderHome() {
     polaroid(by('card-bloom'), 'The dentist era', 'o2'),
     h('a', { class: 'hobj fold o4', href: '#work', onclick: goTo('#work'), 'aria-label': 'See my work' },
       h('img', { class: 'fimg', src: 'folder-movers.webp', alt: 'Two movers carrying a giant blue folder' }),
-      h('span', null, 'All my work')),
+      h('span', null, 'My work')),
     polaroid(by('card-sun-will-rise'), 'Johns Hopkins, Class of ’26', 'o3'),
     startups ? h('a', { class: 'hobj hphone o5', href: linkFor(startups), 'aria-label': 'Currently: first hire at Ariadne Health AI' }, h('img', { src: 'phone.webp', alt: '' }), h('span', { class: 'hplab' }, h('b', null, 'Currently'), h('span', { class: 'hpco' }, 'Ariadne Health AI'), h('span', { class: 'hpro' }, 'First hire, leading growth and operations'))) : null,
     h('div', { class: 'hobj drop o7', role: 'group', 'aria-label': 'Invitation to talk about go-to-market' },
