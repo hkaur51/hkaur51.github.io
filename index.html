@@ -580,6 +580,13 @@ body.journal .music{margin:0;box-shadow:none;border-radius:6px}
   .hmetag{opacity:1;left:0;top:8%}
   .habpol{margin:0 auto 40px}
 }
+
+.threads{position:absolute;left:0;top:0;z-index:2;pointer-events:none;overflow:visible}
+.desk{isolation:isolate}
+.desk .hcenter{z-index:5}
+.hcenter::before{content:"";position:absolute;inset:-14% -12%;z-index:-1;background:radial-gradient(closest-side,#fbf9f4 0,#fbf9f4f2 62%,#fbf9f400 100%);pointer-events:none}
+@media (max-width:860px){.hcenter{position:relative}.hcenter::before{inset:-6% -4%}}
+@media (max-width:860px){.desk{position:relative}}
 </style>
 </head>
 <body>
@@ -937,7 +944,30 @@ function renderHome() {
       h('p', { class: 'hlinks' }, h('a', { href: 'mailto:' + em }, em), h('a', ext(li), 'linkedin ↗'), h('a', ext(ig), 'instagram ↗')),
       h('p', { class: 'hsmall' }, '© ' + new Date().getFullYear() + ' Dr. Harsimrat Kaur, MSPH, BDS')));
   home.replaceChildren(top, hero, work, gtmWrap, aboutS, foot);
+  const th = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); th.setAttribute('class', 'threads'); th.setAttribute('aria-hidden', 'true'); hero.prepend(th);
+  hero.querySelectorAll('img').forEach(im => im.complete || im.addEventListener('load', drawThreads, { once: true }));
+  requestAnimationFrame(drawThreads); setTimeout(drawThreads, 600);
 }
+/* red threads from her head to each piece of work on the desk */
+function drawThreads() {
+  const desk = document.querySelector('.desk'), th = desk && desk.querySelector('.threads'), me = desk && desk.querySelector('.hme img');
+  if (!th || !me) return;
+  const D = desk.getBoundingClientRect(), M = me.getBoundingClientRect();
+  if (!M.width) return;
+  th.setAttribute('viewBox', `0 0 ${D.width} ${D.height}`); th.setAttribute('width', D.width); th.setAttribute('height', D.height);
+  const hx = M.left - D.left + M.width * 0.47, hy = M.top - D.top + M.height * 0.24;
+  const parts = [];
+  desk.querySelectorAll('.hobj').forEach((o, i) => {
+    const r = o.getBoundingClientRect(); if (!r.width) return;
+    const tx = r.left - D.left + r.width / 2, ty = r.top - D.top + Math.min(r.height * 0.18, 26);
+    const mx = (hx + tx) / 2, my = Math.max(hy, ty) + Math.abs(tx - hx) * 0.12 + 30 + (i % 3) * 14;
+    parts.push(`<path d="M${hx.toFixed(1)} ${hy.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}"/><circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="3.2"/>`);
+  });
+  th.innerHTML = `<g fill="none" stroke="#b5291f" stroke-width="1.3" stroke-linecap="round" opacity=".78">${parts.join('')}</g>`;
+  th.querySelectorAll('circle').forEach(c => { c.setAttribute('fill', '#b5291f'); c.setAttribute('stroke', 'none'); });
+}
+window.addEventListener('resize', () => requestAnimationFrame(drawThreads));
+if (document.fonts) document.fonts.ready.then(() => drawThreads());
 
 function idxPageId(b) { const href = linkFor(b) || ''; const m = href.match(/^#project-(.+)$/); return m ? m[1] : null; }
 function renderIndex() {
