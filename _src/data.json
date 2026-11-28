@@ -523,12 +523,10 @@
   "pitchesTitle": "Award-winning pitches & presentations",
   "pitches": [
    {
-    "title": "This is Rahul",
-    "note": "Got me an interview with The Foundery by Nikhil Kamath",
-    "linkText": "Foundery",
-    "linkUrl": "https://thefoundery.in/",
-    "fileId": "e37d5c46945daaf59d5399aa19b8f079",
-    "thumbId": "b8ef5b5e8a8ee5e3110fa2fd395a2d4f"
+    "title": "Pertussis deaths in vital registration data",
+    "note": "Accepted at ISPPD 2026, the premier global scientific meeting on pneumonia and pneumococcal disease, held every two years",
+    "fileId": "3395e22559c17135afce69e200ece4c9",
+    "thumbId": "a16fe96e77e6ed3152753d74dde9b3c8"
    },
    {
     "title": "DYSA.AI",
@@ -543,16 +541,18 @@
     "thumbId": "5ad6759ada17bba2a683ccdffd1d3aa2"
    },
    {
+    "title": "This is Rahul",
+    "note": "Got me an interview with The Foundery by Nikhil Kamath",
+    "linkText": "Foundery",
+    "linkUrl": "https://thefoundery.in/",
+    "fileId": "e37d5c46945daaf59d5399aa19b8f079",
+    "thumbId": "b8ef5b5e8a8ee5e3110fa2fd395a2d4f"
+   },
+   {
     "title": "Datun biting",
     "note": "Winner across two institutions, with a cash prize",
     "fileId": "bcf42302b953ac7316740414a2d02010",
     "thumbId": "93890d8570a4ef9577ca84ba0fff0d9b"
-   },
-   {
-    "title": "Pertussis deaths in vital registration data",
-    "note": "Accepted at ISPPD 2026, the premier global scientific meeting on pneumonia and pneumococcal disease, held every two years",
-    "fileId": "3395e22559c17135afce69e200ece4c9",
-    "thumbId": "a16fe96e77e6ed3152753d74dde9b3c8"
    },
    {
     "title": "Vaccine stakeholders",
