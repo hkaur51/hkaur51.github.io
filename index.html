@@ -707,6 +707,12 @@ body.journal .page .psec .coverlink.extra .cover{max-height:min(48vh,400px)}
 .pcap{padding:14px 4px 18px!important;color:#2b2b2b}
 .habpol .pcap{padding:22px 0 26px!important}
 @media (max-width:860px){.pol{padding:5px 5px 0!important}.pcap{padding:11px 4px 14px!important}}
+
+/* polaroid captions: written on with a Sharpie */
+@font-face{font-family:"Permanent Marker";src:url(fonts/permanent-marker.woff2) format("woff2");font-weight:400;font-display:swap}
+.pcap{font:400 clamp(15px,1.25vw,19px)/1.15 "Permanent Marker","Marker Felt","Comic Sans MS",cursive!important;color:#1d1d22!important;letter-spacing:.01em;transform:rotate(-1.5deg)}
+.o2 .pcap{transform:rotate(1deg)}.o3 .pcap{transform:rotate(-.5deg)}
+@media (max-width:860px){.pcap{font-size:15px!important}}
 /* award-winning pitches popup */
 .pitchpop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;width:min(320px,calc(100vw - 36px));background:#fffdf6;border:1.5px solid #1b1b1b;border-radius:16px;box-shadow:6px 6px 0 #1b1b1b,0 18px 40px #0000002e;font-family:"Source Sans 3","Source Sans Pro",Arial,sans-serif;color:#1b1b1b;overflow:hidden;animation:ppin .6s cubic-bezier(.2,.9,.2,1.2) .5s both}
 @keyframes ppin{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
