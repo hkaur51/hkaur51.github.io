@@ -1044,8 +1044,9 @@ function renderHome() {
     h('a', { class: 'hdown', href: '#work', onclick: goTo('#work'), 'aria-label': 'Scroll to work' }, '⌄'));
   /* work */
   const items = boxes.filter(b => WORK_META[b.id] || b.cat).filter(b => linkFor(b));
-  const order = Object.keys(WORK_META);
-  items.sort((a, b) => (order.indexOf(a.id) + 99 * (order.indexOf(a.id) < 0)) - (order.indexOf(b.id) + 99 * (order.indexOf(b.id) < 0)));
+  const WORK_ORDER = ['card-bloom', 'card-sun-will-rise', 'card-sunrise', 'card-tree-quote', 'card-habit-return', 'card-nothing-changes', 'card-earth-music', 'card-enjoy-now', 'card-listen-heart'];
+  const rank = b => { const i = WORK_ORDER.indexOf(b.id); return i < 0 ? 99 : i; };
+  items.sort((x, y) => rank(x) - rank(y));
   const grid = h('div', { class: 'wgrid' });
   const drawGrid = () => grid.replaceChildren(...items.filter(b => workFilter === 'all' || (b.cat || WORK_META[b.id].cat) === workFilter).map(b => {
     const m = WORK_META[b.id] || {}; const cat = b.cat || m.cat || 'gtm';
