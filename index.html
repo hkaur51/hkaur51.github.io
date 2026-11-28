@@ -1113,7 +1113,7 @@ function drawThreads() {
       const dx = tx - sx, dy = ty - sy, L = Math.hypot(dx, dy) || 1, px = -dy / L, py = dx / L;
       const amp = Math.min(70, L * 0.14) * (n % 2 ? 1 : -1);
       let c1x, c1y, c2x, c2y;
-      if (wide && tx < D.width * 0.36) { c1x = sx - D.width * 0.12; c1y = D.height * (1.12 + (n % 3) * 0.02); c2x = tx + D.width * 0.2; c2y = D.height * (1.08 - (n % 2) * 0.04); }
+      if (wide && tx < D.width * 0.36) { const low = D.height * (0.855 + (n % 3) * 0.022); const C = (low - 0.125 * (sy + ty)) / 0.75; c1x = sx - D.width * 0.12; c1y = C; c2x = tx + D.width * 0.2; c2y = C; }
       else { c1x = sx + dx * 0.33 + px * amp; c1y = sy + dy * 0.33 + py * amp + (rightOfHead ? 0 : 30); c2x = sx + dx * 0.66 - px * amp; c2y = sy + dy * 0.66 - py * amp; }
       threads.push(`<path d="M${sx.toFixed(1)} ${sy.toFixed(1)} C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" stroke="${COL[n % COL.length]}"/>`);
       tabs.push(`<rect x="${(sx - 5).toFixed(1)}" y="${(sy - 3.5).toFixed(1)}" width="10" height="7" rx="1.5" transform="rotate(${((a * 180 / Math.PI) - 270).toFixed(0)} ${sx.toFixed(1)} ${sy.toFixed(1)})"/>`);
