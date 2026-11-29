@@ -732,6 +732,11 @@ body.journal .page .psec .coverlink.extra .cover{max-height:min(48vh,400px)}
 .gdlg .gx{position:sticky;top:10px;float:right;margin:10px 10px -50px 0;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#1b1b1b;font:400 26px/1 Arial,sans-serif;cursor:pointer}
 .hbar nav a{white-space:nowrap}.hbar .hlogo{white-space:nowrap}
 @media (max-width:420px){.hbar{gap:8px}.hbar nav{gap:2px}.hbar nav a{font-size:16px;padding:10px 6px}.hbar .hlogo{font-size:20px}}
+
+/* journal pages: only clickable things use the page colour; plain text is ink */
+body.journal .page .psub,body.journal .hero .psub,body.journal .psec-sub{color:#6b604d!important}
+body.journal .pbody h3,body.journal .pbody .subh,body.journal .pbody h4{color:#2b2620!important}
+body.journal .cta-t{color:#2b2620!important}
 /* award-winning pitches popup */
 .pitchpop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;width:min(320px,calc(100vw - 36px));background:#fffdf6;border:1.5px solid #1b1b1b;border-radius:16px;box-shadow:6px 6px 0 #1b1b1b,0 18px 40px #0000002e;font-family:"Source Sans 3","Source Sans Pro",Arial,sans-serif;color:#1b1b1b;overflow:hidden;animation:ppin .6s cubic-bezier(.2,.9,.2,1.2) .5s both}
 @keyframes ppin{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
@@ -1569,11 +1574,11 @@ function renderProject(id) {
           cta.text ? h('p', { class: 'cta-t' }, txt(cta.text)) : null),
         h('a', { class: 'cta-b', href: cta.url.trim(), target: '_blank', rel: 'noopener' }, (txt(cta.label) || 'Open') + ' ↗')) : null,
       p.coverId ? h('a', { class: 'coverlink', href: blob(p.coverId), target: '_blank', rel: 'noopener', title: 'Open full size' }, h('img', { class: 'cover', src: blob(p.coverId), alt: title || 'Cover image' })) : null,
-      (() => { const src = boxes.find(x => x.imageId && (x.pageId || x.id) === id && x.linkType === 'page'); const im = src && src.imageId; if (p.coverId || embed || !im || secs.some(x => x.imageId === im)) return null; return h('figure', { class: 'coverlink snap' }, h('img', { class: 'cover', src: blob(im), alt: '' })); })()].filter(Boolean);
+      (() => { if (['hopkins', 'card-sunrise', 'card-earth-music'].includes(id)) return null; const src = boxes.find(x => x.imageId && (x.pageId || x.id) === id && x.linkType === 'page'); const im = src && src.imageId; if (p.coverId || embed || !im || secs.some(x => x.imageId === im)) return null; return h('figure', { class: 'coverlink snap' }, h('img', { class: 'cover', src: blob(im), alt: '' })); })()].filter(Boolean);
     const rightPg = [
       empty ? h('p', { class: 'empty' }, 'Still being pinned up. Check back soon.') : null,
       p.body ? h('div', { class: 'pbody' }, paragraphs(p.body)) : null,
-      links.length || embed ? h('div', { class: 'links' }, embed ? h('a', { href: embed, target: '_blank', rel: 'noopener' }, 'Open full screen') : null, links.map(l => h('a', { href: l.url.trim(), target: '_blank', rel: 'noopener' }, txt(l.label) || 'Open link'))) : null].filter(Boolean);
+      id !== 'card-tree-quote' && (links.length || embed) ? h('div', { class: 'links' }, embed ? h('a', { href: embed, target: '_blank', rel: 'noopener' }, 'Open full screen') : null, links.map(l => h('a', { href: l.url.trim(), target: '_blank', rel: 'noopener' }, txt(l.label) || 'Open link'))) : null].filter(Boolean);
     put(sheet,
       h('div', { class: 'spread' + (rightPg.length ? '' : ' solo') }, h('div', { class: 'pg pgl' }, leftPg), rightPg.length ? h('div', { class: 'pg pgr' }, rightPg) : null),
       embed ? embedFrame(embed, title) : null,
