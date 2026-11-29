@@ -737,6 +737,9 @@ body.journal .page .psec .coverlink.extra .cover{max-height:min(48vh,400px)}
 body.journal .page .psub,body.journal .hero .psub,body.journal .psec-sub{color:#6b604d!important}
 body.journal .pbody h3,body.journal .pbody .subh,body.journal .pbody h4{color:#2b2620!important}
 body.journal .cta-t{color:#2b2620!important}
+
+/* calmer hero: dentist polaroid moves to the right, where the AirDrop card was */
+@media (min-width:861px){.o2{--x:85%!important;--y:33%!important;--w:min(10.5%,160px)!important;--r:4deg!important}}
 /* award-winning pitches popup */
 .pitchpop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;width:min(320px,calc(100vw - 36px));background:#fffdf6;border:1.5px solid #1b1b1b;border-radius:16px;box-shadow:6px 6px 0 #1b1b1b,0 18px 40px #0000002e;font-family:"Source Sans 3","Source Sans Pro",Arial,sans-serif;color:#1b1b1b;overflow:hidden;animation:ppin .6s cubic-bezier(.2,.9,.2,1.2) .5s both}
 @keyframes ppin{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
@@ -1083,12 +1086,7 @@ function renderHome() {
       h('img', { class: 'fimg', src: 'folder-movers.webp', alt: 'Two movers carrying a giant blue folder' }),
       h('span', null, 'My work')),
     polaroid(by('card-sun-will-rise'), 'Johns Hopkins, Class of ’26', 'o3'),
-    startups ? h('a', { class: 'hobj hphone o5', href: linkFor(startups), 'aria-label': 'Currently: first hire at Ariadne Health AI' }, h('img', { src: 'phone.webp', alt: '' }), h('span', { class: 'hplab' }, h('b', null, 'Currently'), h('span', { class: 'hpco' }, 'Ariadne Health AI'), h('span', { class: 'hpro' }, 'First hire, leading growth and operations'))) : null,
-    h('div', { class: 'hobj drop o7', role: 'group', 'aria-label': 'Invitation to chat' },
-      h('p', { class: 'dh' }, 'AirDrop'),
-      startups && startups.imageId ? h('img', { src: blob(startups.imageId), alt: '' }) : null,
-      h('p', { class: 'dt' }, h('b', null, 'Simrat'), ' would like to help with your healthcare problem.'),
-      h('div', { class: 'db' }, h('a', { href: '#work', onclick: goTo('#work') }, 'Decline'), h('a', { href: MAILTO }, 'Accept'))));
+    startups ? h('a', { class: 'hobj hphone o5', href: linkFor(startups), 'aria-label': 'Currently: first hire at Ariadne Health AI' }, h('img', { src: 'phone.webp', alt: '' }), h('span', { class: 'hplab' }, h('b', null, 'Currently'), h('span', { class: 'hpco' }, 'Ariadne Health AI'), h('span', { class: 'hpro' }, 'First hire, leading growth and operations'))) : null);
   const center = h('div', { class: 'hcenter' },
     h('h1', { class: 'hname' }, h('span', { class: 'sr' }, 'Dr. '), 'Harsimrat Kaur'),
     h('p', { class: 'hmono' }, h('b', { class: 'hhi' }, 'Hi! I’m Simrat'), h('br'), 'A health tech startup operator, a clinician, a Johns Hopkins public health researcher and a big-time yapper. I love solving healthcare problems, keeping clinicians and patients at the core of my solutions.'),
@@ -1096,7 +1094,7 @@ function renderHome() {
       h('a', { href: '#work', onclick: goTo('#work'), 'aria-label': 'Work', title: 'Work' }, svg(ICONS.work)),
       h('a', { href: '#project-card-slow-down', 'aria-label': 'About me', title: 'About me' }, svg(ICONS.me)),
       h('a', { href: MAILTO, 'aria-label': 'Email me', title: 'Say hi' }, svg(ICONS.mail))));
-  const meVid = h('a', { class: 'hme', href: '#project-card-slow-down', 'aria-label': 'About me' }, h('picture', null, h('source', { srcset: 'me-still-v1.webp', media: '(prefers-reduced-motion: reduce)' }), h('img', { src: 'me-v1.webp', alt: 'Simrat, smiling in sunglasses, hair blowing in the wind' })), h('span', { class: 'hmetag' }, 'Hi, that’s me ↗'));
+  const meVid = h('a', { class: 'hme', href: '#project-card-slow-down', 'aria-label': 'About me' }, h('picture', null, h('source', { srcset: 'me-still-v1.webp', media: '(prefers-reduced-motion: reduce)' }), h('img', { src: 'me-v1.webp', alt: 'Simrat, smiling in sunglasses, hair blowing in the wind' })));
   const hero = h('section', { class: 'desk', 'aria-label': 'Introduction' }, center, meVid, objs,
     h('a', { class: 'hdown', href: '#work', onclick: goTo('#work'), 'aria-label': 'Scroll to work' }, '⌄'));
   /* work */
