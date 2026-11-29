@@ -833,7 +833,7 @@ body.journal .gthumbs{max-width:100%}
 <section class="view page" id="vProject" hidden>
   <a class="back" href="#board">← Back home</a>
   <div class="tape" aria-hidden="true"></div><article class="sheet" id="projectSheet"></article>
-  <aside class="pcta" aria-label="Work with me"><p><b>Building in health tech?</b> I help startups go to market with clinicians, patients and buyers.</p><a class="gbtn" href="mailto:harsimrat5151@gmail.com?subject=GTM%20for%20my%20health%20tech%20startup">Talk GTM with me →</a></aside>
+  <aside class="pcta" aria-label="Get in touch"><p><b>Working on a healthcare problem?</b> I’d love to hear about it.</p><a class="gbtn" href="mailto:harsimrat5151@gmail.com?subject=Let%E2%80%99s%20chat">Let’s chat →</a></aside>
   <nav class="endnav" aria-label="Page end"><a class="back" href="#board">← Back home</a><a class="back" href="#" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</a></nav>
 </section>
 
@@ -1041,7 +1041,7 @@ const ICONS = {
   me: '<circle cx="12" cy="9" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
   mail: '<path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
 };
-const MAILTO = 'mailto:harsimrat5151@gmail.com?subject=GTM%20for%20my%20health%20tech%20startup';
+const MAILTO = 'mailto:harsimrat5151@gmail.com?subject=Let%E2%80%99s%20chat';
 function goTo(sel) { return e => { e.preventDefault(); const el = $(sel); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }; }
 function polaroid(b, cap, cls) {
   if (!b || !b.imageId) return null;
@@ -1077,14 +1077,14 @@ function renderHome() {
       h('span', null, 'My work')),
     polaroid(by('card-sun-will-rise'), 'Johns Hopkins, Class of ’26', 'o3'),
     startups ? h('a', { class: 'hobj hphone o5', href: linkFor(startups), 'aria-label': 'Currently: first hire at Ariadne Health AI' }, h('img', { src: 'phone.webp', alt: '' }), h('span', { class: 'hplab' }, h('b', null, 'Currently'), h('span', { class: 'hpco' }, 'Ariadne Health AI'), h('span', { class: 'hpro' }, 'First hire, leading growth and operations'))) : null,
-    h('div', { class: 'hobj drop o7', role: 'group', 'aria-label': 'Invitation to talk about go-to-market' },
+    h('div', { class: 'hobj drop o7', role: 'group', 'aria-label': 'Invitation to chat' },
       h('p', { class: 'dh' }, 'AirDrop'),
       startups && startups.imageId ? h('img', { src: blob(startups.imageId), alt: '' }) : null,
-      h('p', { class: 'dt' }, h('b', null, 'Simrat'), ' would like to share a go-to-market plan for your health tech startup.'),
+      h('p', { class: 'dt' }, h('b', null, 'Simrat'), ' would like to help with your healthcare problem.'),
       h('div', { class: 'db' }, h('a', { href: '#work', onclick: goTo('#work') }, 'Decline'), h('a', { href: MAILTO }, 'Accept'))));
   const center = h('div', { class: 'hcenter' },
     h('h1', { class: 'hname' }, h('span', { class: 'sr' }, 'Dr. '), 'Harsimrat Kaur'),
-    h('p', { class: 'hmono' }, h('b', { class: 'hhi' }, 'Hi! I’m Simrat'), h('br'), 'A health tech startup operator, a clinician, a Johns Hopkins public health researcher and a big-time yapper. I help health tech startups go to market with clinicians and patients at the centre of their strategy.'),
+    h('p', { class: 'hmono' }, h('b', { class: 'hhi' }, 'Hi! I’m Simrat'), h('br'), 'A health tech startup operator, a clinician, a Johns Hopkins public health researcher and a big-time yapper. I love solving healthcare problems, with clinicians and patients at the centre.'),
     h('div', { class: 'hbtns' },
       h('a', { href: '#work', onclick: goTo('#work'), 'aria-label': 'Work', title: 'Work' }, svg(ICONS.work)),
       h('a', { href: '#project-card-slow-down', 'aria-label': 'About me', title: 'About me' }, svg(ICONS.me)),
@@ -1136,7 +1136,7 @@ function renderHome() {
   /* contact */
   const foot = h('footer', { class: 'hfoot' }, bar('Say hi', null),
     h('div', { class: 'hfin' },
-      h('p', { class: 'hbig' }, 'Building in health tech? ', h('a', { href: MAILTO }, 'Let’s talk go-to-market →')),
+      h('p', { class: 'hbig' }, 'Solving a healthcare problem? ', h('a', { href: MAILTO }, 'Let’s chat →')),
       h('p', { class: 'hlinks' }, h('a', { href: 'mailto:' + em }, em), h('a', ext(li), 'LinkedIn ↗'), h('a', ext(ig), 'Instagram ↗')),
       h('p', { class: 'hsmall' }, '© ' + new Date().getFullYear() + ' Dr. Harsimrat Kaur, MSPH, BDS')));
   home.replaceChildren(top, hero, work, aboutS, foot);
