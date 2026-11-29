@@ -25,7 +25,7 @@ shim = '<script>\nwindow.__STATIC = true;\nwindow.__MEDIA = ' + json.dumps(media
 '''
 i = s.index('<script>\n{')
 s = s[:i] + shim + s[i:]
-s = s.replace('<head>', '<head>\n<meta name="description" content="Dr. Harsimrat Kaur, MSPH, BDS: dentist, public health researcher and health tech builder.">', 1)
+s = s.replace('<head>', '<head>\n<meta name="description" content="Dentist, Johns Hopkins public health researcher and health tech operator who loves solving healthcare problems.">\n<meta property="og:type" content="website">\n<meta property="og:url" content="https://hkaur51.github.io/">\n<meta property="og:title" content="Dr. Harsimrat Kaur, MSPH, BDS">\n<meta property="og:description" content="Dentist, Johns Hopkins public health researcher and health tech operator who loves solving healthcare problems.">\n<meta property="og:image" content="https://hkaur51.github.io/og.jpg?v=2">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="https://hkaur51.github.io/og.jpg?v=2">', 1)
 open(f'{R}/index.html', 'w').write(s)
 for f in ['sleeve.jpg', 'bg-tall-v3.jpg', 'bg-wide-v3.jpg', 'me-still-v1.webp', 'me-v1.webp', 'phone.webp', 'folder-movers.webp', 'about-street.webp', 'gtm-card.webp', 'name-tall-v2.png', 'name-wide-v2.png']:
     shutil.copy(f'{S}/{f}', f'{R}/{f}')
