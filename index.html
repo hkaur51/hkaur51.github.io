@@ -741,6 +741,9 @@ body.journal .cta-t{color:#2b2620!important}
 /* calmer hero: dentist polaroid moves to the right, where the AirDrop card was */
 @media (min-width:861px){.o2{--x:85%!important;--y:33%!important;--w:min(10.5%,160px)!important;--r:4deg!important}}
 @media (min-width:861px){.o3{--y:56%!important}}
+
+.wpgrid{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:#1b1b1b}
+.wpgrid img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:top;display:block;background:#fff}
 /* award-winning pitches popup */
 .pitchpop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;width:min(320px,calc(100vw - 36px));background:#fffdf6;border:1.5px solid #1b1b1b;border-radius:16px;box-shadow:6px 6px 0 #1b1b1b,0 18px 40px #0000002e;font-family:"Source Sans 3","Source Sans Pro",Arial,sans-serif;color:#1b1b1b;overflow:hidden;animation:ppin .6s cubic-bezier(.2,.9,.2,1.2) .5s both}
 @keyframes ppin{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
@@ -1124,7 +1127,14 @@ function renderHome() {
         h('span', { class: 'wd' }, 'Work with me'),
         h('span', { class: 'wt' }, 'Health tech GTM'),
         h('span', { class: 'ws' }, 'go to market with clinicians and patients'),
-        h('span', { class: 'wimg' }, h('img', { src: 'gtm-card.webp', alt: '', loading: 'lazy' })))) : null);
+        h('span', { class: 'wimg' }, h('img', { src: 'gtm-card.webp', alt: '', loading: 'lazy' })))) : null,
+    (workFilter === 'all' || workFilter === 'gtm') ? h('a', { class: 'wcard c-people wpitch', href: '#pitches', onclick: e => { e.preventDefault(); openPitches(); } },
+      h('span', { class: 'wtab', 'aria-hidden': 'true' }),
+      h('span', { class: 'win' },
+        h('span', { class: 'wd' }, '2022 – 2026'),
+        h('span', { class: 'wt' }, 'Pitches that won'),
+        h('span', { class: 'ws' }, 'award-winning decks and posters'),
+        h('span', { class: 'wimg wpgrid' }, ...['54c5b88a7c281f64b8f2c2d08e7a0b31', 'a16fe96e77e6ed3152753d74dde9b3c8', '5ad6759ada17bba2a683ccdffd1d3aa2', 'b8ef5b5e8a8ee5e3110fa2fd395a2d4f'].map(t => h('img', { src: blob(t), alt: '', loading: 'lazy' }))))) : null);
   drawGrid();
   const filters = h('div', { class: 'wfil', role: 'group', 'aria-label': 'Filter work' }, CATS.map(([k, label], i) => [i ? h('span', { 'aria-hidden': 'true' }, ' / ') : null,
     h('button', { type: 'button', 'aria-pressed': workFilter === k ? 'true' : 'false', onclick: () => { workFilter = k; for (const bt of filters.querySelectorAll('button')) bt.setAttribute('aria-pressed', bt.dataset.k === workFilter ? 'true' : 'false'); drawGrid(); }, 'data-k': k }, label)]).flat());
@@ -1691,6 +1701,11 @@ function openGtm() {
   }
   d.append(g);
   try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+}
+/* "Award-winning pitches" tile: opens the pitches pop-up, unfolded */
+function openPitches() {
+  const go = () => { if (!homePitch) return; pitchPopup(homePitch); const p = document.getElementById('pitchPop'); if (p) { p.classList.add('open'); const t = p.querySelector('.pptab'); if (t) { t.setAttribute('aria-expanded', 'true'); t.focus(); } } };
+  if (homePitch) go(); else { setupHomePitch(); setTimeout(go, 800); }
 }
 function setupHomePitch() {
   if (!db || homePitchWatch) return;
