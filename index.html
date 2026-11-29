@@ -721,6 +721,15 @@ body.journal .page .psec .coverlink.extra .cover{max-height:min(48vh,400px)}
 .o3{--w:min(11.5%,170px)!important}
 .o3 .pcap{font-size:clamp(12px,1.1vw,18px)!important}
 @media (max-width:860px){.o3 .pcap{font-size:15px!important}}
+
+/* GTM tile in the work grid, and its pop-up */
+.wgtm .wgsq{display:flex;flex-direction:column;justify-content:space-between;gap:14px;aspect-ratio:16/10;padding:clamp(18px,2vw,26px);background:#0055A4;color:#fff;font:400 clamp(20px,1.9vw,27px)/1.2 "Times New Roman",Times,serif}
+.wgtm .wgsq b{font:600 15px/1 "Source Sans 3","Source Sans Pro",Arial,sans-serif;color:#FFFACD;letter-spacing:.02em}
+.wgtm:hover .wgsq b{text-decoration:underline;text-underline-offset:4px}
+.gdlg{border:0;padding:0;background:none;width:min(1080px,94vw);max-width:none;max-height:92vh;overflow:auto}
+.gdlg::backdrop{background:#1b1b1bb3}
+.gdlg .gtm{width:auto;margin:0;border:1.5px solid #1b1b1b}
+.gdlg .gx{position:sticky;top:10px;float:right;margin:10px 10px -50px 0;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#1b1b1b;font:400 26px/1 Arial,sans-serif;cursor:pointer}
 /* award-winning pitches popup */
 .pitchpop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;width:min(320px,calc(100vw - 36px));background:#fffdf6;border:1.5px solid #1b1b1b;border-radius:16px;box-shadow:6px 6px 0 #1b1b1b,0 18px 40px #0000002e;font-family:"Source Sans 3","Source Sans Pro",Arial,sans-serif;color:#1b1b1b;overflow:hidden;animation:ppin .6s cubic-bezier(.2,.9,.2,1.2) .5s both}
 @keyframes ppin{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
@@ -1055,7 +1064,6 @@ function renderHome() {
     h('a', { class: 'hlogo', href: '#board', onclick: goTo('#home') }, 'Harsimrat Kaur'),
     h('nav', { 'aria-label': 'Main' },
       h('a', { href: '#work', onclick: goTo('#work') }, 'Work'),
-      h('a', { href: '#gtm', onclick: goTo('#gtm') }, 'GTM'),
       h('a', { href: '#project-card-slow-down' }, 'About'),
       h('a', { href: MAILTO }, 'Say hi')));
   /* desk collage */
@@ -1076,7 +1084,6 @@ function renderHome() {
       h('div', { class: 'db' }, h('a', { href: '#work', onclick: goTo('#work') }, 'Decline'), h('a', { href: MAILTO }, 'Accept'))));
   const center = h('div', { class: 'hcenter' },
     h('h1', { class: 'hname' }, h('span', { class: 'sr' }, 'Dr. '), 'Harsimrat Kaur'),
-    h('p', { class: 'hrole' }, 'GTM for health tech startups'),
     h('p', { class: 'hmono' }, h('b', { class: 'hhi' }, 'Hi! I’m Simrat'), h('br'), 'A health tech startup operator, a clinician, a Johns Hopkins public health researcher and a big-time yapper. I help health tech startups go to market with clinicians and patients at the centre of their strategy.'),
     h('div', { class: 'hbtns' },
       h('a', { href: '#work', onclick: goTo('#work'), 'aria-label': 'Work', title: 'Work' }, svg(ICONS.work)),
@@ -1105,15 +1112,19 @@ function renderHome() {
         h('span', { class: 'wt' }, main),
         sub ? h('span', { class: 'ws' }, sub) : null,
         b.imageId ? h('span', { class: 'wimg' }, h('img', { src: blob(b.imageId), alt: '', loading: 'lazy' })) : null));
-  }));
+  }), (workFilter === 'all' || workFilter === 'gtm') ? h('a', { class: 'wcard c-gtm wgtm', href: '#gtm', onclick: e => { e.preventDefault(); openGtm(); } },
+      h('span', { class: 'wtab', 'aria-hidden': 'true' }),
+      h('span', { class: 'win' },
+        h('span', { class: 'wd' }, 'Work with me'),
+        h('span', { class: 'wt' }, 'Health tech GTM'),
+        h('span', { class: 'ws' }, 'go to market with clinicians and patients'),
+        h('span', { class: 'wimg wgsq' }, h('span', null, 'I help health tech startups get to market, and get to clinicians.'), h('b', null, 'See how →')))) : null);
   drawGrid();
   const filters = h('div', { class: 'wfil', role: 'group', 'aria-label': 'Filter work' }, CATS.map(([k, label], i) => [i ? h('span', { 'aria-hidden': 'true' }, ' / ') : null,
     h('button', { type: 'button', 'aria-pressed': workFilter === k ? 'true' : 'false', onclick: () => { workFilter = k; for (const bt of filters.querySelectorAll('button')) bt.setAttribute('aria-pressed', bt.dataset.k === workFilter ? 'true' : 'false'); drawGrid(); }, 'data-k': k }, label)]).flat());
   const bar = (t, right, id) => h('div', { class: 'sbar', id }, h('h2', null, t), right || null);
   const work = h('section', { class: 'work', 'aria-labelledby': 'work' }, bar('Work', filters, 'work'), grid);
   /* gtm */
-  const gtmWrap = h('section', { class: 'gtmwrap' }, bar('GTM', h('p', { class: 'sbr' }, 'Positioning / Content / Pipeline')));
-  const g = $('#gtm'); if (g) gtmWrap.append(g);
   /* about */
   const aboutS = h('section', { class: 'hab' }, bar('About', h('p', { class: 'sbr' }, 'Dentist / Researcher / Operator')),
     h('div', { class: 'habin' },
@@ -1128,7 +1139,8 @@ function renderHome() {
       h('p', { class: 'hbig' }, 'Building in health tech? ', h('a', { href: MAILTO }, 'Let’s talk go-to-market →')),
       h('p', { class: 'hlinks' }, h('a', { href: 'mailto:' + em }, em), h('a', ext(li), 'LinkedIn ↗'), h('a', ext(ig), 'Instagram ↗')),
       h('p', { class: 'hsmall' }, '© ' + new Date().getFullYear() + ' Dr. Harsimrat Kaur, MSPH, BDS')));
-  home.replaceChildren(top, hero, work, gtmWrap, aboutS, foot);
+  home.replaceChildren(top, hero, work, aboutS, foot);
+  if (location.hash === '#gtm') setTimeout(openGtm, 300);
   setupHomePitch(); armHomePitch();
   const th = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); th.setAttribute('class', 'threads'); th.setAttribute('aria-hidden', 'true'); hero.prepend(th);
   hero.querySelectorAll('img').forEach(im => im.complete || im.addEventListener('load', drawThreads, { once: true }));
@@ -1661,6 +1673,19 @@ function renderProject(id) {
 
 /* the pitches popup also appears on the homepage once the visitor reaches the work section */
 let homePitch = null, homePitchObs = null, homePitchWatch = false;
+/* GTM: opened from its tile in the work grid, as a pop-up over the page */
+function openGtm() {
+  const g = document.getElementById('gtm'); if (!g) return;
+  let d = document.getElementById('gtmDlg');
+  if (!d) {
+    d = h('dialog', { id: 'gtmDlg', class: 'gdlg', 'aria-labelledby': 'gtmH' },
+      h('button', { type: 'button', class: 'gx', 'aria-label': 'Close', onclick: () => d.close() }, '×'));
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    document.body.append(d);
+  }
+  d.append(g);
+  try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+}
 function setupHomePitch() {
   if (!db || homePitchWatch) return;
   homePitchWatch = true;
