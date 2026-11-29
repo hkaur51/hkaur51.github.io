@@ -1118,7 +1118,7 @@ function renderHome() {
         h('span', { class: 'wd' }, 'Work with me'),
         h('span', { class: 'wt' }, 'Health tech GTM'),
         h('span', { class: 'ws' }, 'go to market with clinicians and patients'),
-        h('span', { class: 'wimg wgsq' }, h('span', null, 'I help health tech startups get to market, and get to clinicians.'), h('b', null, 'See how →')))) : null);
+        h('span', { class: 'wimg' }, h('img', { src: 'gtm-card.webp', alt: '', loading: 'lazy' })))) : null);
   drawGrid();
   const filters = h('div', { class: 'wfil', role: 'group', 'aria-label': 'Filter work' }, CATS.map(([k, label], i) => [i ? h('span', { 'aria-hidden': 'true' }, ' / ') : null,
     h('button', { type: 'button', 'aria-pressed': workFilter === k ? 'true' : 'false', onclick: () => { workFilter = k; for (const bt of filters.querySelectorAll('button')) bt.setAttribute('aria-pressed', bt.dataset.k === workFilter ? 'true' : 'false'); drawGrid(); }, 'data-k': k }, label)]).flat());
