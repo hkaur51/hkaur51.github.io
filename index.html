@@ -793,7 +793,8 @@ body.journal .gthumbs{max-width:100%}
 .hbtns a{position:relative;width:56px!important;height:56px!important;border-radius:42% 58% 52% 48% / 55% 45% 55% 45%!important;color:#fff!important;box-shadow:0 0 0 3px #fff,0 6px 14px #0000001f!important;transition:transform .25s cubic-bezier(.3,1.6,.5,1)!important}
 .hbtns a:nth-child(1){background:#2f6fae!important;transform:rotate(-6deg)}
 .hbtns a:nth-child(2){background:#f0b12e!important;color:#3a2a05!important;transform:rotate(4deg)}
-.hbtns a:nth-child(3){background:#c23b2a!important;transform:rotate(-3deg)}
+.hbtns a:nth-child(3){background:#3f8f5a!important;transform:rotate(-3deg)}
+.hbtns a:nth-child(4){background:#c23b2a!important;transform:rotate(5deg)}
 .hbtns a:hover,.hbtns a:focus-visible{transform:rotate(0) translateY(-5px) scale(1.08)!important}
 .hbtns svg{width:26px!important;height:26px!important}
 .hbtns svg *{stroke-width:2!important}
@@ -1063,7 +1064,8 @@ const svg = (d, vb) => { const e = document.createElementNS('http://www.w3.org/2
 const ICONS = {
   work: '<path d="M4 8h16v11H4z M9 8V5h6v3 M4 13h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
   me: '<circle cx="12" cy="9" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
-  mail: '<path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
+  mail: '<path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  cv: '<path d="M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7 M9 8h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>'
 };
 const MAILTO = 'mailto:harsimrat5151@gmail.com?subject=Let%E2%80%99s%20chat';
 function goTo(sel) { return e => { e.preventDefault(); const el = $(sel); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }; }
@@ -1089,6 +1091,7 @@ function renderHome() {
     h('nav', { 'aria-label': 'Main' },
       h('a', { href: '#work', onclick: goTo('#work') }, 'Work'),
       h('a', { href: '#project-card-slow-down' }, 'About'),
+      h('a', { href: 'resume.pdf', target: '_blank', rel: 'noopener' }, 'Resume'),
       h('a', { href: MAILTO }, 'Say hi')));
   /* desk collage */
   const vin = song ? h('div', { class: 'hobj vin' }, vinylSpot(song, 0), h('span', { class: 'vcap' }, h('b', null, txt(song.song.title)), ' ', txt(song.song.artist))) : null;
@@ -1107,6 +1110,7 @@ function renderHome() {
     h('div', { class: 'hbtns' },
       h('a', { href: '#work', onclick: goTo('#work'), 'aria-label': 'Work', title: 'Work' }, svg(ICONS.work)),
       h('a', { href: '#project-card-slow-down', 'aria-label': 'About me', title: 'About me' }, svg(ICONS.me)),
+      h('a', { href: 'resume.pdf', target: '_blank', rel: 'noopener', 'aria-label': 'Resume (PDF)', title: 'Resume' }, svg(ICONS.cv)),
       h('a', { href: MAILTO, 'aria-label': 'Email me', title: 'Say hi' }, svg(ICONS.mail))));
   const meVid = h('a', { class: 'hme', href: '#project-card-slow-down', 'aria-label': 'About me' }, h('picture', null, h('source', { srcset: 'me-still-v1.webp', media: '(prefers-reduced-motion: reduce)' }), h('img', { src: 'me-v1.webp', alt: 'Simrat, smiling in sunglasses, hair blowing in the wind' })));
   const hero = h('section', { class: 'desk', 'aria-label': 'Introduction' }, center, meVid, objs,
