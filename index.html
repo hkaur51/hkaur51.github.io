@@ -1117,7 +1117,8 @@ function renderHome() {
     h('a', { class: 'hdown', href: '#work', onclick: goTo('#work'), 'aria-label': 'Scroll to work' }, '⌄'));
   /* work */
   const items = boxes.filter(b => WORK_META[b.id] || b.cat).filter(b => linkFor(b));
-  const WORK_ORDER = ['card-bloom', 'card-sun-will-rise', 'card-sunrise', 'card-tree-quote', 'card-habit-return', 'card-nothing-changes', 'card-earth-music', 'card-enjoy-now', 'card-listen-heart'];
+  items.push({ id: 'wht', cat: 'gtm', date: '2026', linkType: 'url', url: 'https://wherehealthtech.com/', imageSrc: 'wht-card.jpg', title: 'wherehealthtech.com: every health tech event in US cities, updated daily' });
+  const WORK_ORDER = ['card-bloom', 'card-sun-will-rise', 'card-sunrise', 'card-tree-quote', 'card-habit-return', 'card-nothing-changes', 'card-earth-music', 'card-enjoy-now', 'wht', 'card-listen-heart'];
   const rank = b => { const i = WORK_ORDER.indexOf(b.id); return i < 0 ? 99 : i; };
   items.sort((x, y) => rank(x) - rank(y));
   const grid = h('div', { class: 'wgrid' });
@@ -1128,13 +1129,13 @@ function renderHome() {
     const cut = b.title.indexOf(':');
     const main = (cut > 0 ? b.title.slice(0, cut) : b.title).replace(/!$/, '');
     const sub = (pid && idxSubs[pid]) || (cut > 0 ? b.title.slice(cut + 1).trim() : '');
-    return h('a', { class: 'wcard c-' + cat, href },
+    return h('a', Object.assign({ class: 'wcard c-' + cat, href }, b.linkType === 'url' ? { target: '_blank', rel: 'noopener' } : {}),
       h('span', { class: 'wtab', 'aria-hidden': 'true' }),
       h('span', { class: 'win' },
         h('span', { class: 'wd' }, b.date || m.date || ''),
         h('span', { class: 'wt' }, main),
         sub ? h('span', { class: 'ws' }, sub) : null,
-        b.imageId ? h('span', { class: 'wimg' }, h('img', { src: blob(b.imageId), alt: '', loading: 'lazy' })) : null));
+        (b.imageSrc || b.imageId) ? h('span', { class: 'wimg' }, h('img', { src: b.imageSrc || blob(b.imageId), alt: '', loading: 'lazy' })) : null));
   }), (workFilter === 'all' || workFilter === 'gtm') ? h('a', { class: 'wcard c-gtm wgtm', href: '#gtm', onclick: e => { e.preventDefault(); openGtm(); } },
       h('span', { class: 'wtab', 'aria-hidden': 'true' }),
       h('span', { class: 'win' },
