@@ -1118,7 +1118,8 @@ function renderHome() {
   /* work */
   const items = boxes.filter(b => WORK_META[b.id] || b.cat).filter(b => linkFor(b));
   items.push({ id: 'wht', cat: 'gtm', date: '2026', linkType: 'url', url: 'https://wherehealthtech.com/', imageSrc: 'wht-card.jpg', title: 'wherehealthtech.com: every health tech event in US cities, updated daily' });
-  const WORK_ORDER = ['card-bloom', 'card-sun-will-rise', 'card-sunrise', 'card-tree-quote', 'card-habit-return', 'card-nothing-changes', 'card-earth-music', 'card-enjoy-now', 'wht', 'card-listen-heart'];
+  items.push({ id: 'ushc', cat: 'gtm', date: '2026', linkType: 'url', url: 'https://harsimratkaur.com/us-healthcare-map/', imageSrc: 'map-card.jpg', title: 'The US Healthcare System: the whole ecosystem as a subway map, with where startup money goes' });
+  const WORK_ORDER = ['card-bloom', 'card-sun-will-rise', 'card-sunrise', 'card-tree-quote', 'card-habit-return', 'card-nothing-changes', 'card-earth-music', 'card-enjoy-now', 'wht', 'ushc', 'card-listen-heart'];
   const rank = b => { const i = WORK_ORDER.indexOf(b.id); return i < 0 ? 99 : i; };
   items.sort((x, y) => rank(x) - rank(y));
   const grid = h('div', { class: 'wgrid' });
